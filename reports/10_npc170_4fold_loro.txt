@@ -1,0 +1,151 @@
+EXPERIMENT 10 (TRACK 1): NPC-170 4-FOLD PATIENT x LORO JOINT CV (N=120 UNIQUE 3D PATIENTS)
+Split: 75 Stage-I train / 15 out-of-sample val+support / 30 blind test per fold (0 overlap); rotates unseen a4,a3,a2,a1
+Convex config: volume_level=True, zero-shot RIGA+ priors (la=0.8, lb=0.2, lv=1.5); 0 NPC tuning
+
+[Per-Fold Convergence & 0-shot Diagnostics]
+  [F0 | Unseen=a4 | best_ep=44 val3D=79.91%] p_min=0.000000 roi=0.1167 | 0-shot Seen=78.65% Unseen=73.56% EmpFPR=39.3%
+  [F1 | Unseen=a3 | best_ep=52 val3D=71.98%] p_min=0.000000 roi=0.1059 | 0-shot Seen=79.02% Unseen=75.18% EmpFPR=35.1%
+  [F2 | Unseen=a2 | best_ep=70 val3D=79.71%] p_min=0.000000 roi=0.1097 | 0-shot Seen=76.65% Unseen=74.56% EmpFPR=32.6%
+  [F3 | Unseen=a1 | best_ep=38 val3D=77.90%] p_min=0.000000 roi=0.1083 | 0-shot Seen=77.09% Unseen=78.62% EmpFPR=22.0%
+
+[0-shot Consensus Aggregate (N=120 Blind 3D Patients)]
+  Seen (3 doctors avg)  : 3D-Dice=77.85%
+  Unseen (rotated a1..4): 3D-Dice=75.48% | HD95=6.50mm | NSD@2mm=89.83% | EmpFPR=32.2% (125.5px) | ROI-ECE=0.0997 | U-ECE=0.1146
+
+================================================================================================================
+UNSEEN REAL CLINICIANS (ROTATED a1..a4): K = 1, 2, 3, 5 WHOLE 3D PATIENTS (20 EPISODES x 4 FOLDS)
+================================================================================================================
+
+--- K = 1 3D patient(s) (Bayes mean tau*=0.432) ---
+  [Uniform-Platt  ] 3D-Dice=75.34±0.11% | HD95=6.56mm | NSD@2mm=89.70% | EmpFPR=32.7% (140.6px) | ROI-ECE=0.0977 | U-ECE=0.1112 | Adapt=101.4ms
+  [B0_ROI         ] 3D-Dice=74.66±0.41% | HD95=6.99mm | NSD@2mm=89.19% | EmpFPR=24.4% (117.8px) | ROI-ECE=0.0941 | U-ECE=0.1005 | Adapt=69.4ms
+  [RoMAP-2D       ] 3D-Dice=74.61±0.44% | HD95=7.00mm | NSD@2mm=89.15% | EmpFPR=24.6% (117.3px) | ROI-ECE=0.0943 | U-ECE=0.1009 | Adapt=89.0ms
+  [RoMAP-3D(t=0.5)] 3D-Dice=74.89±0.54% | HD95=6.90mm | NSD@2mm=89.36% | EmpFPR=23.1% (105.2px) | ROI-ECE=0.0942 | U-ECE=0.1008 | Adapt=65.0ms
+  [RoMAP-3D(Bayes)] 3D-Dice=75.22±0.29% | HD95=6.34mm | NSD@2mm=89.47% | EmpFPR=29.4% (148.3px) | ROI-ECE=0.0942 | U-ECE=0.1008 | Adapt=65.0ms
+  [Fcomb-Full-FT  ] 3D-Dice=73.97±0.90% | HD95=7.07mm | NSD@2mm=88.68% | EmpFPR=24.4% (115.3px) | ROI-ECE=0.1837 | U-ECE=0.3244 | Adapt=485.0ms
+  >> RoMAP-3D(t=0.5) vs Uniform-Platt: Δ=-0.46% 95%CI=[-0.83%, -0.13%] | r=-0.245 | p_holm=7.91e-02
+  >> RoMAP-3D(t=0.5) vs B0_ROI       : Δ=+0.23% 95%CI=[+0.13%, +0.33%] | r=+0.339 | p_holm=2.55e-03
+  >> RoMAP-3D(t=0.5) vs RoMAP-2D     : Δ=+0.28% 95%CI=[+0.18%, +0.38%] | r=+0.466 | p_holm=2.85e-05
+  >> RoMAP-3D(t=0.5) vs Fcomb-Full-FT: Δ=+0.92% 95%CI=[+0.67%, +1.16%] | r=+0.676 | p_holm=5.13e-10
+  >> RoMAP-3D(Bayes) vs Uniform-Platt: Δ=-0.12% 95%CI=[-0.38%, +0.20%] | r=-0.374 | p_holm=1.49e-03
+  >> RoMAP-3D(Bayes) vs B0_ROI       : Δ=+0.57% 95%CI=[+0.11%, +1.15%] | r=+0.234 | p_holm=2.60e-02
+  >> RoMAP-3D(Bayes) vs RoMAP-2D     : Δ=+0.61% 95%CI=[+0.15%, +1.21%] | r=+0.272 | p_holm=1.03e-02
+  >> RoMAP-3D(Bayes) vs Fcomb-Full-FT: Δ=+1.25% 95%CI=[+0.72%, +1.89%] | r=+0.568 | p_holm=2.63e-07
+
+--- K = 2 3D patient(s) (Bayes mean tau*=0.426) ---
+  [Uniform-Platt  ] 3D-Dice=75.31±0.08% | HD95=6.54mm | NSD@2mm=89.65% | EmpFPR=33.1% (148.2px) | ROI-ECE=0.0952 | U-ECE=0.1069 | Adapt=161.0ms
+  [B0_ROI         ] 3D-Dice=74.85±0.34% | HD95=6.82mm | NSD@2mm=89.35% | EmpFPR=22.8% (108.6px) | ROI-ECE=0.0871 | U-ECE=0.0858 | Adapt=100.7ms
+  [RoMAP-2D       ] 3D-Dice=74.83±0.35% | HD95=6.81mm | NSD@2mm=89.33% | EmpFPR=23.3% (108.7px) | ROI-ECE=0.0871 | U-ECE=0.0857 | Adapt=71.3ms
+  [RoMAP-3D(t=0.5)] 3D-Dice=75.14±0.42% | HD95=6.67mm | NSD@2mm=89.58% | EmpFPR=21.0% (96.9px) | ROI-ECE=0.0866 | U-ECE=0.0844 | Adapt=108.6ms
+  [RoMAP-3D(Bayes)] 3D-Dice=75.55±0.24% | HD95=6.20mm | NSD@2mm=89.74% | EmpFPR=29.4% (146.2px) | ROI-ECE=0.0866 | U-ECE=0.0844 | Adapt=108.6ms
+  [Fcomb-Full-FT  ] 3D-Dice=74.69±0.54% | HD95=6.71mm | NSD@2mm=89.28% | EmpFPR=27.6% (123.8px) | ROI-ECE=0.1749 | U-ECE=0.3029 | Adapt=607.3ms
+  >> RoMAP-3D(t=0.5) vs Uniform-Platt: Δ=-0.18% 95%CI=[-0.58%, +0.21%] | r=-0.107 | p_holm=6.14e-01
+  >> RoMAP-3D(t=0.5) vs B0_ROI       : Δ=+0.29% 95%CI=[+0.16%, +0.42%] | r=+0.338 | p_holm=2.55e-03
+  >> RoMAP-3D(t=0.5) vs RoMAP-2D     : Δ=+0.31% 95%CI=[+0.19%, +0.44%] | r=+0.373 | p_holm=3.87e-04
+  >> RoMAP-3D(t=0.5) vs Fcomb-Full-FT: Δ=+0.44% 95%CI=[+0.14%, +0.75%] | r=+0.302 | p_holm=1.21e-02
+  >> RoMAP-3D(Bayes) vs Uniform-Platt: Δ=+0.24% 95%CI=[-0.05%, +0.59%] | r=+0.046 | p_holm=1.00e+00
+  >> RoMAP-3D(Bayes) vs B0_ROI       : Δ=+0.70% 95%CI=[+0.19%, +1.32%] | r=+0.292 | p_holm=1.11e-02
+  >> RoMAP-3D(Bayes) vs RoMAP-2D     : Δ=+0.72% 95%CI=[+0.20%, +1.34%] | r=+0.299 | p_holm=1.03e-02
+  >> RoMAP-3D(Bayes) vs Fcomb-Full-FT: Δ=+0.86% 95%CI=[+0.36%, +1.44%] | r=+0.467 | p_holm=1.81e-05
+
+--- K = 3 3D patient(s) (Bayes mean tau*=0.420) ---
+  [Uniform-Platt  ] 3D-Dice=75.27±0.12% | HD95=6.61mm | NSD@2mm=89.61% | EmpFPR=32.6% (147.1px) | ROI-ECE=0.0929 | U-ECE=0.1042 | Adapt=105.5ms
+  [B0_ROI         ] 3D-Dice=74.45±0.41% | HD95=7.12mm | NSD@2mm=89.02% | EmpFPR=20.2% (95.6px) | ROI-ECE=0.0858 | U-ECE=0.0852 | Adapt=124.2ms
+  [RoMAP-2D       ] 3D-Dice=74.43±0.42% | HD95=7.08mm | NSD@2mm=89.01% | EmpFPR=20.4% (93.9px) | ROI-ECE=0.0859 | U-ECE=0.0854 | Adapt=109.3ms
+  [RoMAP-3D(t=0.5)] 3D-Dice=74.77±0.47% | HD95=6.92mm | NSD@2mm=89.22% | EmpFPR=19.3% (89.1px) | ROI-ECE=0.0855 | U-ECE=0.0844 | Adapt=117.1ms
+  [RoMAP-3D(Bayes)] 3D-Dice=75.56±0.35% | HD95=6.28mm | NSD@2mm=89.64% | EmpFPR=27.4% (137.2px) | ROI-ECE=0.0855 | U-ECE=0.0844 | Adapt=117.1ms
+  [Fcomb-Full-FT  ] 3D-Dice=74.53±0.56% | HD95=6.88mm | NSD@2mm=89.07% | EmpFPR=26.8% (113.8px) | ROI-ECE=0.1785 | U-ECE=0.3121 | Adapt=646.2ms
+  >> RoMAP-3D(t=0.5) vs Uniform-Platt: Δ=-0.51% 95%CI=[-0.98%, -0.06%] | r=-0.221 | p_holm=1.08e-01
+  >> RoMAP-3D(t=0.5) vs B0_ROI       : Δ=+0.32% 95%CI=[+0.18%, +0.45%] | r=+0.431 | p_holm=1.26e-04
+  >> RoMAP-3D(t=0.5) vs RoMAP-2D     : Δ=+0.33% 95%CI=[+0.20%, +0.47%] | r=+0.453 | p_holm=3.33e-05
+  >> RoMAP-3D(t=0.5) vs Fcomb-Full-FT: Δ=+0.24% 95%CI=[-0.14%, +0.60%] | r=+0.174 | p_holm=9.79e-02
+  >> RoMAP-3D(Bayes) vs Uniform-Platt: Δ=+0.29% 95%CI=[-0.03%, +0.68%] | r=+0.065 | p_holm=1.00e+00
+  >> RoMAP-3D(Bayes) vs B0_ROI       : Δ=+1.11% 95%CI=[+0.48%, +1.82%] | r=+0.426 | p_holm=2.01e-04
+  >> RoMAP-3D(Bayes) vs RoMAP-2D     : Δ=+1.13% 95%CI=[+0.49%, +1.84%] | r=+0.425 | p_holm=2.15e-04
+  >> RoMAP-3D(Bayes) vs Fcomb-Full-FT: Δ=+1.03% 95%CI=[+0.44%, +1.64%] | r=+0.501 | p_holm=5.70e-06
+
+--- K = 5 3D patient(s) (Bayes mean tau*=0.411) ---
+  [Uniform-Platt  ] 3D-Dice=75.23±0.06% | HD95=6.61mm | NSD@2mm=89.58% | EmpFPR=32.6% (151.2px) | ROI-ECE=0.0895 | U-ECE=0.0996 | Adapt=158.5ms
+  [B0_ROI         ] 3D-Dice=74.63±0.30% | HD95=7.07mm | NSD@2mm=89.17% | EmpFPR=21.1% (103.0px) | ROI-ECE=0.0815 | U-ECE=0.0798 | Adapt=113.6ms
+  [RoMAP-2D       ] 3D-Dice=74.68±0.30% | HD95=6.97mm | NSD@2mm=89.21% | EmpFPR=22.8% (99.0px) | ROI-ECE=0.0813 | U-ECE=0.0793 | Adapt=107.7ms
+  [RoMAP-3D(t=0.5)] 3D-Dice=75.37±0.30% | HD95=6.72mm | NSD@2mm=89.72% | EmpFPR=19.6% (78.2px) | ROI-ECE=0.0802 | U-ECE=0.0769 | Adapt=105.8ms
+  [RoMAP-3D(Bayes)] 3D-Dice=75.66±0.28% | HD95=6.26mm | NSD@2mm=89.69% | EmpFPR=31.3% (153.8px) | ROI-ECE=0.0802 | U-ECE=0.0769 | Adapt=105.8ms
+  [Fcomb-Full-FT  ] 3D-Dice=74.89±0.35% | HD95=6.81mm | NSD@2mm=89.47% | EmpFPR=25.3% (102.6px) | ROI-ECE=0.1729 | U-ECE=0.2970 | Adapt=597.8ms
+  >> RoMAP-3D(t=0.5) vs Uniform-Platt: Δ=+0.14% 95%CI=[-0.33%, +0.59%] | r=+0.026 | p_holm=8.08e-01
+  >> RoMAP-3D(t=0.5) vs B0_ROI       : Δ=+0.74% 95%CI=[+0.50%, +0.99%] | r=+0.560 | p_holm=4.06e-07
+  >> RoMAP-3D(t=0.5) vs RoMAP-2D     : Δ=+0.69% 95%CI=[+0.46%, +0.93%] | r=+0.542 | p_holm=1.02e-06
+  >> RoMAP-3D(t=0.5) vs Fcomb-Full-FT: Δ=+0.48% 95%CI=[+0.09%, +0.85%] | r=+0.258 | p_holm=2.81e-02
+  >> RoMAP-3D(Bayes) vs Uniform-Platt: Δ=+0.43% 95%CI=[+0.04%, +0.87%] | r=+0.125 | p_holm=7.06e-01
+  >> RoMAP-3D(Bayes) vs B0_ROI       : Δ=+1.03% 95%CI=[+0.36%, +1.78%] | r=+0.328 | p_holm=5.39e-03
+  >> RoMAP-3D(Bayes) vs RoMAP-2D     : Δ=+0.98% 95%CI=[+0.30%, +1.73%] | r=+0.308 | p_holm=1.03e-02
+  >> RoMAP-3D(Bayes) vs Fcomb-Full-FT: Δ=+0.76% 95%CI=[+0.03%, +1.56%] | r=+0.319 | p_holm=2.42e-03
+
+================================================================================================================
+REAL-CLINICIAN 4x4 CROSS-RATER SWAP AUDIT (AVERAGED OVER 4 FOLDS, N=120 UNIQUE BLIND PATIENTS)
+================================================================================================================
+
+[RoMAP-2D | K = 5 out-of-sample 3D patients]
+              a1      a2      a3      a4
+  th_a1   79.68  76.42  75.25  74.60
+  th_a2   79.30  76.09  74.93  74.36
+  th_a3   79.13  75.93  75.05  74.28
+  th_a4   79.26  76.17  75.32  74.54
+  >> Δ_swap(a1,a4)=+0.180% | Δ_swap(a3,a4)=-0.012% | Δ_swap(a1,a3)=+0.170% | diag-offdiag=+0.091%
+
+[RoMAP-3D(t=0.5) | K = 5 out-of-sample 3D patients]
+              a1      a2      a3      a4
+  th_a1   80.40  76.38  75.02  75.25
+  th_a2   79.23  76.14  74.86  74.18
+  th_a3   78.23  75.20  75.36  73.47
+  th_a4   79.92  75.97  75.04  75.31
+  >> Δ_swap(a1,a4)=+0.271% | Δ_swap(a3,a4)=+1.081% | Δ_swap(a1,a3)=+1.253% | diag-offdiag=+0.742%
+
+[RoMAP-3D(Bayes) | K = 5 out-of-sample 3D patients]
+              a1      a2      a3      a4
+  th_a1   80.69  76.66  76.09  75.59
+  th_a2   79.91  76.49  76.56  74.70
+  th_a3   79.27  75.78  77.03  74.29
+  th_a4   80.07  75.92  76.19  75.42
+  >> Δ_swap(a1,a4)=+0.226% | Δ_swap(a3,a4)=+0.985% | Δ_swap(a1,a3)=+1.180% | diag-offdiag=+0.656%
+
+[Fcomb-Full-FT | K = 5 out-of-sample 3D patients]
+              a1      a2      a3      a4
+  th_a1   79.65  76.26  75.99  74.60
+  th_a2   79.45  76.20  75.66  74.37
+  th_a3   79.51  76.15  75.83  74.44
+  th_a4   78.74  75.74  74.42  73.72
+  >> Δ_swap(a1,a4)=+0.018% | Δ_swap(a3,a4)=+0.347% | Δ_swap(a1,a3)=-0.009% | diag-offdiag=+0.073%
+
+[RoMAP-2D | Full = 15 out-of-sample 3D patients]
+              a1      a2      a3      a4
+  th_a1   79.81  76.48  75.05  74.63
+  th_a2   79.03  75.96  74.28  74.02
+  th_a3   79.25  75.98  75.00  74.27
+  th_a4   79.54  76.48  75.19  74.86
+  >> Δ_swap(a1,a4)=+0.251% | Δ_swap(a3,a4)=+0.195% | Δ_swap(a1,a3)=+0.256% | diag-offdiag=+0.224%
+
+[RoMAP-3D(t=0.5) | Full = 15 out-of-sample 3D patients]
+              a1      a2      a3      a4
+  th_a1   80.91  76.15  74.84  75.57
+  th_a2   78.89  76.18  74.31  73.71
+  th_a3   77.41  74.38  75.40  72.73
+  th_a4   80.30  75.58  74.54  75.78
+  >> Δ_swap(a1,a4)=+0.412% | Δ_swap(a3,a4)=+1.954% | Δ_swap(a1,a3)=+2.030% | diag-offdiag=+1.367%
+
+[RoMAP-3D(Bayes) | Full = 15 out-of-sample 3D patients]
+              a1      a2      a3      a4
+  th_a1   81.09  76.55  75.72  76.04
+  th_a2   79.99  76.58  76.45  74.76
+  th_a3   79.14  75.41  77.21  74.37
+  th_a4   79.74  75.29  75.65  75.69
+  >> Δ_swap(a1,a4)=+0.496% | Δ_swap(a3,a4)=+1.440% | Δ_swap(a1,a3)=+1.723% | diag-offdiag=+1.048%
+
+[Fcomb-Full-FT | Full = 15 out-of-sample 3D patients]
+              a1      a2      a3      a4
+  th_a1   80.17  76.55  76.80  75.04
+  th_a2   79.63  76.34  76.09  74.34
+  th_a3   79.74  76.45  75.90  74.41
+  th_a4   79.77  76.40  75.65  74.50
+  >> Δ_swap(a1,a4)=-0.067% | Δ_swap(a3,a4)=+0.173% | Δ_swap(a1,a3)=-0.230% | diag-offdiag=-0.010%
+
+Elapsed: 14212.1s

@@ -1,0 +1,68 @@
+PERSONALIZATION AUDIT: Physics4 cross-rater swap test [RIGA+ Cup 4-Fold, test set, 20 eps]
+Rows = theta fitted on K-shot of rater a; Cols = evaluated against GT of rater b (Dice %)
+
+GT mean area (px): R1=785 R2=827 R3=731 R4=1038 R5=662 R6=656
+
+Inter-rater GT agreement Dice(GT_a, GT_b):
+           R1     R2     R3     R4     R5     R6
+  R1  100.00  85.29  82.70  81.30  82.52  80.22
+  R2   85.29 100.00  80.69  82.43  80.99  80.56
+  R3   82.70  80.69 100.00  77.85  83.00  79.29
+  R4   81.30  82.43  77.85 100.00  73.83  73.33
+  R5   82.52  80.99  83.00  73.83 100.00  82.08
+  R6   80.22  80.56  79.29  73.33  82.08 100.00
+
+0-shot consensus vs GT:  88.41  87.83  83.94  85.83  82.01  80.74
+
+--- K = 1 ---
+           R1     R2     R3     R4     R5     R6
+  th_R1  87.96  87.05  84.16  83.49  83.16  81.92
+  th_R2  87.80  87.11  83.76  84.55  82.34  81.15
+  th_R3  87.92  86.79  84.50  82.04  84.10  82.89
+  th_R4  85.39  85.84  80.41  88.98  76.91  75.89
+  th_R5  87.35  85.97  84.46  80.26  84.70  83.48
+  th_R6  87.21  85.73  84.54  79.61  85.03  83.79
+  pool56  86.50  84.83  84.38  77.74  85.52  84.32
+  pool14  88.01  87.40  83.76  85.18  82.09  80.88
+  [R1] matched=87.96 | best-other=87.92 (R3) | mean-other=87.13 | pool56=86.50 | pool14=88.01 | gap(matched-bestother)=+0.05
+  [R2] matched=87.11 | best-other=87.05 (R1) | mean-other=86.28 | pool56=84.83 | pool14=87.40 | gap(matched-bestother)=+0.07
+  [R3] matched=84.50 | best-other=84.54 (R6) | mean-other=83.47 | pool56=84.38 | pool14=83.76 | gap(matched-bestother)=-0.04
+  [R4] matched=88.98 | best-other=84.55 (R2) | mean-other=81.99 | pool56=77.74 | pool14=85.18 | gap(matched-bestother)=+4.43
+  [R5] matched=84.70 | best-other=85.03 (R6) | mean-other=82.31 | pool56=85.52 | pool14=82.09 | gap(matched-bestother)=-0.33
+  [R6] matched=83.79 | best-other=83.48 (R5) | mean-other=81.07 | pool56=84.32 | pool14=80.88 | gap(matched-bestother)=+0.31
+
+--- K = 3 ---
+           R1     R2     R3     R4     R5     R6
+  th_R1  88.18  87.10  84.48  82.90  83.76  82.49
+  th_R2  87.98  87.16  84.08  83.89  82.93  81.72
+  th_R3  87.48  86.02  84.66  80.00  85.07  83.86
+  th_R4  84.22  84.95  79.25  89.44  75.38  74.44
+  th_R5  86.36  84.60  84.36  77.25  85.71  84.54
+  th_R6  85.90  84.08  84.24  76.26  85.91  84.78
+  pool56  85.30  83.39  83.94  75.24  85.94  84.84
+  pool14  88.27  87.58  84.03  85.01  82.46  81.23
+  [R1] matched=88.18 | best-other=87.98 (R2) | mean-other=86.39 | pool56=85.30 | pool14=88.27 | gap(matched-bestother)=+0.20
+  [R2] matched=87.16 | best-other=87.10 (R1) | mean-other=85.35 | pool56=83.39 | pool14=87.58 | gap(matched-bestother)=+0.05
+  [R3] matched=84.66 | best-other=84.48 (R1) | mean-other=83.28 | pool56=83.94 | pool14=84.03 | gap(matched-bestother)=+0.18
+  [R4] matched=89.44 | best-other=83.89 (R2) | mean-other=80.06 | pool56=75.24 | pool14=85.01 | gap(matched-bestother)=+5.55
+  [R5] matched=85.71 | best-other=85.91 (R6) | mean-other=82.61 | pool56=85.94 | pool14=82.46 | gap(matched-bestother)=-0.20
+  [R6] matched=84.78 | best-other=84.54 (R5) | mean-other=81.41 | pool56=84.84 | pool14=81.23 | gap(matched-bestother)=+0.24
+
+--- K = 5 ---
+           R1     R2     R3     R4     R5     R6
+  th_R1  88.20  87.08  84.56  82.64  83.95  82.66
+  th_R2  87.98  87.17  84.01  84.12  82.79  81.56
+  th_R3  87.20  85.59  84.71  78.89  85.53  84.33
+  th_R4  83.85  84.67  78.86  89.66  74.85  73.93
+  th_R5  85.95  84.10  84.21  76.42  85.85  84.69
+  th_R6  85.13  83.20  83.90  74.89  86.02  84.93
+  pool56  84.92  82.95  83.78  74.56  86.00  84.92
+  pool14  88.30  87.59  84.09  84.95  82.55  81.31
+  [R1] matched=88.20 | best-other=87.98 (R2) | mean-other=86.02 | pool56=84.92 | pool14=88.30 | gap(matched-bestother)=+0.22
+  [R2] matched=87.17 | best-other=87.08 (R1) | mean-other=84.93 | pool56=82.95 | pool14=87.59 | gap(matched-bestother)=+0.09
+  [R3] matched=84.71 | best-other=84.56 (R1) | mean-other=83.11 | pool56=83.78 | pool14=84.09 | gap(matched-bestother)=+0.14
+  [R4] matched=89.66 | best-other=84.12 (R2) | mean-other=79.39 | pool56=74.56 | pool14=84.95 | gap(matched-bestother)=+5.55
+  [R5] matched=85.85 | best-other=86.02 (R6) | mean-other=82.63 | pool56=86.00 | pool14=82.55 | gap(matched-bestother)=-0.17
+  [R6] matched=84.93 | best-other=84.69 (R5) | mean-other=81.43 | pool56=84.92 | pool14=81.31 | gap(matched-bestother)=+0.24
+
+Elapsed 122s

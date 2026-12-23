@@ -1,0 +1,154 @@
+HYBRID PHASE 2 REPORT: HONEST LIDC-IDRI CT CROSS-MODALITY & LOSS-AGNOSTIC STRESS TEST
+PROTOCOL NOTE: LIDC-IDRI masks are anonymous and area-ranked (A0 <= A1 <= A2 <= A3, following D-Persona CVPR'24).
+  This benchmark tests cross-modality CT sensitivity operating-point adaptation, empty-slice safety, patient-disjoint generalization,
+  and zero-training plug-and-play across Vanilla (no-DDC) vs DDC Stage-I backbones — NOT real clinician-ID personalization.
+  Priors transferred ZERO-SHOT from RIGA+ Cup Fold-0 Val: la=0.8, lb=0.2, lv=1.5 (0 CT tuning).
+
+==================================================================================================
+BACKBONE: Vanilla DPersona1_LIDC (No DDC Loss) | Zero-Shot Cup Priors (la=0.8, lb=0.2, lv=1.5)
+==================================================================================================
+  [Data Integrity Fold 0] sub_pids=136 (997 slices), tst_pids=54 (450 slices), empty_GT% [A0..A3]=[0. 0. 0. 0.]
+
+[Eval 2A: Full-Subtrain Operating-Point Adaptation across 4 Folds (A0..A3)]
+  [0-shot Consensus  ] AllDice=87.37% | NE-Dice=87.37% [85.91 88.58 88.87 86.12] | NE-HD95=3.183 | NE-NSD@2=89.43% | EmpFPR=0.00% | 3D-Dice=87.69% | ROI-ECE=0.0561 | ms=0.0
+  [DPersona2_LIDC    ] AllDice=88.37% | NE-Dice=88.37% [87.06 88.69 89.1  88.61] | NE-HD95=3.118 | NE-NSD@2=90.98% | EmpFPR=0.00% | 3D-Dice=88.64% | ROI-ECE=0.0844 | ms=0.0
+  [B0_Global2        ] AllDice=88.27% | NE-Dice=88.27% [87.24 88.15 89.   88.66] | NE-HD95=3.200 | NE-NSD@2=91.05% | EmpFPR=0.00% | 3D-Dice=88.61% | ROI-ECE=0.0298 | ms=207.8
+  [Physics5_UniformW ] AllDice=87.98% | NE-Dice=87.98% [87.1  87.6  88.8  88.41] | NE-HD95=3.284 | NE-NSD@2=90.72% | EmpFPR=0.00% | 3D-Dice=88.37% | ROI-ECE=0.0439 | ms=135.1
+  [Physics5          ] AllDice=88.23% | NE-Dice=88.23% [87.21 88.11 88.97 88.63] | NE-HD95=3.195 | NE-NSD@2=91.03% | EmpFPR=0.00% | 3D-Dice=88.57% | ROI-ECE=0.0302 | ms=148.6
+
+[Eval 2B-1: Few-Shot Extreme Levels [A0 (most conservative), A3 (most liberal)]]
+  [0-shot Consensus  ] AllDice=86.01% | NE-Dice=86.01% | NE-HD95=3.488 | NE-NSD@2=87.14% | EmpFPR=0.00% | ROI-ECE=0.0667
+  --- K = 1-shot (mean empty support slices=0.0%) ---
+    [Fcomb-LastLayer-FT] AllDice=86.59±0.12% | NE-Dice=86.59±0.12% | NE-HD95=3.402 | NE-NSD@2=88.07% | EmpFPR=0.00% | 3D=86.80% | ROI-ECE=0.0983 | Adapt=54.1ms
+    [Fcomb-Full-FT     ] AllDice=86.27±1.47% | NE-Dice=86.27±1.47% | NE-HD95=3.811 | NE-NSD@2=88.08% | EmpFPR=0.00% | 3D=86.48% | ROI-ECE=0.0884 | Adapt=114.2ms
+    [B0_Global2        ] AllDice=87.14±0.25% | NE-Dice=87.14±0.25% | NE-HD95=3.350 | NE-NSD@2=88.97% | EmpFPR=0.00% | 3D=87.36% | ROI-ECE=0.0542 | Adapt=1.2ms
+    [Physics5          ] AllDice=87.22±0.26% | NE-Dice=87.22±0.26% | NE-HD95=3.332 | NE-NSD@2=89.08% | EmpFPR=0.00% | 3D=87.43% | ROI-ECE=0.0545 | Adapt=0.4ms
+    >> NE-Dice Physics5 vs B0_Global2 : Δ=+0.08% 95%CI=[+0.07%, +0.08%] | r=+0.510 | p=1.52e-138
+    >> NE-Dice Physics5 vs Fcomb-FT   : Δ=+0.91% 95%CI=[+0.82%, +1.01%] | r=+0.292 | p=9.47e-47
+  --- K = 2-shot (mean empty support slices=0.0%) ---
+    [Fcomb-LastLayer-FT] AllDice=86.64±0.11% | NE-Dice=86.64±0.11% | NE-HD95=3.393 | NE-NSD@2=88.15% | EmpFPR=0.00% | 3D=86.85% | ROI-ECE=0.0980 | Adapt=50.4ms
+    [Fcomb-Full-FT     ] AllDice=87.42±0.35% | NE-Dice=87.42±0.35% | NE-HD95=3.401 | NE-NSD@2=89.53% | EmpFPR=0.00% | 3D=87.63% | ROI-ECE=0.0812 | Adapt=109.2ms
+    [B0_Global2        ] AllDice=87.52±0.24% | NE-Dice=87.52±0.24% | NE-HD95=3.331 | NE-NSD@2=89.62% | EmpFPR=0.00% | 3D=87.74% | ROI-ECE=0.0498 | Adapt=5.7ms
+    [Physics5          ] AllDice=87.58±0.23% | NE-Dice=87.58±0.23% | NE-HD95=3.316 | NE-NSD@2=89.70% | EmpFPR=0.00% | 3D=87.79% | ROI-ECE=0.0503 | Adapt=3.2ms
+    >> NE-Dice Physics5 vs B0_Global2 : Δ=+0.06% 95%CI=[+0.05%, +0.06%] | r=+0.419 | p=7.43e-94
+    >> NE-Dice Physics5 vs Fcomb-FT   : Δ=+0.16% 95%CI=[+0.14%, +0.18%] | r=+0.395 | p=8.42e-84
+  --- K = 3-shot (mean empty support slices=0.0%) ---
+    [Fcomb-LastLayer-FT] AllDice=86.67±0.07% | NE-Dice=86.67±0.07% | NE-HD95=3.387 | NE-NSD@2=88.20% | EmpFPR=0.00% | 3D=86.88% | ROI-ECE=0.0977 | Adapt=47.0ms
+    [Fcomb-Full-FT     ] AllDice=87.57±0.20% | NE-Dice=87.57±0.20% | NE-HD95=3.314 | NE-NSD@2=89.69% | EmpFPR=0.00% | 3D=87.78% | ROI-ECE=0.0802 | Adapt=111.0ms
+    [B0_Global2        ] AllDice=87.74±0.18% | NE-Dice=87.74±0.18% | NE-HD95=3.336 | NE-NSD@2=89.98% | EmpFPR=0.00% | 3D=87.95% | ROI-ECE=0.0459 | Adapt=3.5ms
+    [Physics5          ] AllDice=87.78±0.17% | NE-Dice=87.78±0.17% | NE-HD95=3.315 | NE-NSD@2=90.03% | EmpFPR=0.00% | 3D=87.98% | ROI-ECE=0.0465 | Adapt=1.3ms
+    >> NE-Dice Physics5 vs B0_Global2 : Δ=+0.03% 95%CI=[+0.03%, +0.04%] | r=+0.278 | p=2.81e-42
+    >> NE-Dice Physics5 vs Fcomb-FT   : Δ=+0.22% 95%CI=[+0.19%, +0.25%] | r=+0.406 | p=1.95e-88
+  --- K = 5-shot (mean empty support slices=0.0%) ---
+    [Fcomb-LastLayer-FT] AllDice=86.69±0.06% | NE-Dice=86.69±0.06% | NE-HD95=3.383 | NE-NSD@2=88.24% | EmpFPR=0.00% | 3D=86.90% | ROI-ECE=0.0976 | Adapt=47.8ms
+    [Fcomb-Full-FT     ] AllDice=87.64±0.10% | NE-Dice=87.64±0.10% | NE-HD95=3.283 | NE-NSD@2=89.77% | EmpFPR=0.00% | 3D=87.86% | ROI-ECE=0.0799 | Adapt=113.0ms
+    [B0_Global2        ] AllDice=87.88±0.11% | NE-Dice=87.88±0.11% | NE-HD95=3.354 | NE-NSD@2=90.25% | EmpFPR=0.00% | 3D=88.07% | ROI-ECE=0.0415 | Adapt=1.6ms
+    [Physics5          ] AllDice=87.90±0.12% | NE-Dice=87.90±0.12% | NE-HD95=3.334 | NE-NSD@2=90.27% | EmpFPR=0.00% | 3D=88.09% | ROI-ECE=0.0423 | Adapt=3.0ms
+    >> NE-Dice Physics5 vs B0_Global2 : Δ=+0.02% 95%CI=[+0.01%, +0.03%] | r=+0.145 | p=1.03e-12
+    >> NE-Dice Physics5 vs Fcomb-FT   : Δ=+0.26% 95%CI=[+0.20%, +0.32%] | r=+0.274 | p=2.47e-41
+
+[Eval 2B-2: Few-Shot All Levels [A0, A1, A2, A3]]
+  [0-shot Consensus  ] AllDice=87.37% | NE-Dice=87.37% | NE-HD95=3.183 | NE-NSD@2=89.43% | EmpFPR=0.00% | ROI-ECE=0.0561
+  --- K = 1-shot (mean empty support slices=0.0%) ---
+    [Fcomb-LastLayer-FT] AllDice=87.68±0.07% | NE-Dice=87.68±0.07% | NE-HD95=3.137 | NE-NSD@2=89.92% | EmpFPR=0.00% | 3D=88.00% | ROI-ECE=0.0895 | Adapt=54.1ms
+    [Fcomb-Full-FT     ] AllDice=87.25±1.03% | NE-Dice=87.25±1.03% | NE-HD95=3.451 | NE-NSD@2=89.60% | EmpFPR=0.00% | 3D=87.58% | ROI-ECE=0.0796 | Adapt=114.2ms
+    [B0_Global2        ] AllDice=87.92±0.16% | NE-Dice=87.92±0.16% | NE-HD95=3.134 | NE-NSD@2=90.33% | EmpFPR=0.00% | 3D=88.26% | ROI-ECE=0.0483 | Adapt=1.2ms
+    [Physics5          ] AllDice=87.95±0.17% | NE-Dice=87.95±0.17% | NE-HD95=3.125 | NE-NSD@2=90.38% | EmpFPR=0.00% | 3D=88.29% | ROI-ECE=0.0488 | Adapt=0.4ms
+    >> NE-Dice Physics5 vs B0_Global2 : Δ=+0.03% 95%CI=[+0.03%, +0.03%] | r=+0.200 | p=7.19e-44
+    >> NE-Dice Physics5 vs Fcomb-FT   : Δ=+0.67% 95%CI=[+0.63%, +0.72%] | r=+0.416 | p=4.15e-183
+  --- K = 2-shot (mean empty support slices=0.0%) ---
+    [Fcomb-LastLayer-FT] AllDice=87.71±0.06% | NE-Dice=87.71±0.06% | NE-HD95=3.132 | NE-NSD@2=89.97% | EmpFPR=0.00% | 3D=88.03% | ROI-ECE=0.0891 | Adapt=50.4ms
+    [Fcomb-Full-FT     ] AllDice=88.06±0.21% | NE-Dice=88.06±0.21% | NE-HD95=3.164 | NE-NSD@2=90.62% | EmpFPR=0.00% | 3D=88.40% | ROI-ECE=0.0730 | Adapt=109.2ms
+    [B0_Global2        ] AllDice=88.11±0.14% | NE-Dice=88.11±0.14% | NE-HD95=3.128 | NE-NSD@2=90.66% | EmpFPR=0.00% | 3D=88.46% | ROI-ECE=0.0448 | Adapt=5.7ms
+    [Physics5          ] AllDice=88.13±0.14% | NE-Dice=88.13±0.14% | NE-HD95=3.118 | NE-NSD@2=90.70% | EmpFPR=0.00% | 3D=88.48% | ROI-ECE=0.0453 | Adapt=3.2ms
+    >> NE-Dice Physics5 vs B0_Global2 : Δ=+0.02% 95%CI=[+0.02%, +0.03%] | r=+0.172 | p=7.80e-33
+    >> NE-Dice Physics5 vs Fcomb-FT   : Δ=+0.07% 95%CI=[+0.06%, +0.08%] | r=+0.190 | p=1.05e-39
+  --- K = 3-shot (mean empty support slices=0.0%) ---
+    [Fcomb-LastLayer-FT] AllDice=87.73±0.04% | NE-Dice=87.73±0.04% | NE-HD95=3.128 | NE-NSD@2=90.00% | EmpFPR=0.00% | 3D=88.05% | ROI-ECE=0.0888 | Adapt=47.0ms
+    [Fcomb-Full-FT     ] AllDice=88.16±0.13% | NE-Dice=88.16±0.13% | NE-HD95=3.122 | NE-NSD@2=90.72% | EmpFPR=0.00% | 3D=88.50% | ROI-ECE=0.0712 | Adapt=111.0ms
+    [B0_Global2        ] AllDice=88.22±0.12% | NE-Dice=88.22±0.12% | NE-HD95=3.136 | NE-NSD@2=90.84% | EmpFPR=0.00% | 3D=88.57% | ROI-ECE=0.0420 | Adapt=3.5ms
+    [Physics5          ] AllDice=88.23±0.12% | NE-Dice=88.23±0.12% | NE-HD95=3.125 | NE-NSD@2=90.86% | EmpFPR=0.00% | 3D=88.58% | ROI-ECE=0.0425 | Adapt=1.3ms
+    >> NE-Dice Physics5 vs B0_Global2 : Δ=+0.01% 95%CI=[+0.01%, +0.01%] | r=+0.097 | p=1.87e-11
+    >> NE-Dice Physics5 vs Fcomb-FT   : Δ=+0.07% 95%CI=[+0.06%, +0.09%] | r=+0.144 | p=1.25e-23
+  --- K = 5-shot (mean empty support slices=0.0%) ---
+    [Fcomb-LastLayer-FT] AllDice=87.74±0.03% | NE-Dice=87.74±0.03% | NE-HD95=3.127 | NE-NSD@2=90.01% | EmpFPR=0.00% | 3D=88.06% | ROI-ECE=0.0888 | Adapt=47.8ms
+    [Fcomb-Full-FT     ] AllDice=88.21±0.07% | NE-Dice=88.21±0.07% | NE-HD95=3.099 | NE-NSD@2=90.78% | EmpFPR=0.00% | 3D=88.56% | ROI-ECE=0.0709 | Adapt=113.0ms
+    [B0_Global2        ] AllDice=88.27±0.09% | NE-Dice=88.27±0.09% | NE-HD95=3.149 | NE-NSD@2=90.97% | EmpFPR=0.00% | 3D=88.62% | ROI-ECE=0.0391 | Adapt=1.6ms
+    [Physics5          ] AllDice=88.27±0.09% | NE-Dice=88.27±0.09% | NE-HD95=3.139 | NE-NSD@2=90.98% | EmpFPR=0.00% | 3D=88.62% | ROI-ECE=0.0398 | Adapt=3.0ms
+    >> NE-Dice Physics5 vs B0_Global2 : Δ=-0.00% 95%CI=[-0.01%, +0.00%] | r=-0.001 | p=9.37e-01
+    >> NE-Dice Physics5 vs Fcomb-FT   : Δ=+0.07% 95%CI=[+0.04%, +0.10%] | r=+0.063 | p=1.17e-05
+
+==================================================================================================
+BACKBONE: DDC UGSPersona1_LIDC (DDC-Loss Stage I) | Zero-Shot Cup Priors (la=0.8, lb=0.2, lv=1.5)
+==================================================================================================
+  [Data Integrity Fold 0] sub_pids=136 (997 slices), tst_pids=54 (450 slices), empty_GT% [A0..A3]=[0. 0. 0. 0.]
+
+[Eval 2A: Full-Subtrain Operating-Point Adaptation across 4 Folds (A0..A3)]
+  [0-shot Consensus  ] AllDice=87.96% | NE-Dice=87.96% [87.15 89.42 89.31 85.97] | NE-HD95=3.121 | NE-NSD@2=90.14% | EmpFPR=0.00% | 3D-Dice=88.19% | ROI-ECE=0.0366 | ms=0.0
+  [B0_Global2        ] AllDice=88.79% | NE-Dice=88.79% [87.57 88.55 89.79 89.23] | NE-HD95=3.066 | NE-NSD@2=91.63% | EmpFPR=0.00% | 3D-Dice=89.01% | ROI-ECE=0.0306 | ms=190.2
+  [Physics5_UniformW ] AllDice=88.48% | NE-Dice=88.48% [86.9  88.05 89.71 89.26] | NE-HD95=3.092 | NE-NSD@2=91.33% | EmpFPR=0.00% | 3D-Dice=88.73% | ROI-ECE=0.0319 | ms=166.7
+  [Physics5          ] AllDice=88.78% | NE-Dice=88.78% [87.58 88.61 89.73 89.22] | NE-HD95=3.054 | NE-NSD@2=91.65% | EmpFPR=0.00% | 3D-Dice=89.02% | ROI-ECE=0.0306 | ms=106.3
+
+[Eval 2B-1: Few-Shot Extreme Levels [A0 (most conservative), A3 (most liberal)]]
+  [0-shot Consensus  ] AllDice=86.56% | NE-Dice=86.56% | NE-HD95=3.445 | NE-NSD@2=87.80% | EmpFPR=0.00% | ROI-ECE=0.0449
+  --- K = 1-shot (mean empty support slices=0.0%) ---
+    [Fcomb-LastLayer-FT] AllDice=87.31±0.12% | NE-Dice=87.31±0.12% | NE-HD95=3.332 | NE-NSD@2=88.99% | EmpFPR=0.00% | 3D=87.41% | ROI-ECE=0.0880 | Adapt=49.0ms
+    [Fcomb-Full-FT     ] AllDice=87.49±0.84% | NE-Dice=87.49±0.84% | NE-HD95=3.476 | NE-NSD@2=89.52% | EmpFPR=0.00% | 3D=87.60% | ROI-ECE=0.0768 | Adapt=100.4ms
+    [B0_Global2        ] AllDice=88.09±0.30% | NE-Dice=88.09±0.30% | NE-HD95=3.195 | NE-NSD@2=90.22% | EmpFPR=0.00% | 3D=88.19% | ROI-ECE=0.0430 | Adapt=0.6ms
+    [Physics5          ] AllDice=88.16±0.30% | NE-Dice=88.16±0.30% | NE-HD95=3.179 | NE-NSD@2=90.32% | EmpFPR=0.00% | 3D=88.25% | ROI-ECE=0.0430 | Adapt=0.7ms
+    >> NE-Dice Physics5 vs B0_Global2 : Δ=+0.07% 95%CI=[+0.06%, +0.08%] | r=+0.389 | p=1.71e-81
+    >> NE-Dice Physics5 vs Fcomb-FT   : Δ=+0.67% 95%CI=[+0.61%, +0.72%] | r=+0.458 | p=4.20e-112
+  --- K = 2-shot (mean empty support slices=0.0%) ---
+    [Fcomb-LastLayer-FT] AllDice=87.37±0.10% | NE-Dice=87.37±0.10% | NE-HD95=3.321 | NE-NSD@2=89.08% | EmpFPR=0.00% | 3D=87.47% | ROI-ECE=0.0876 | Adapt=45.2ms
+    [Fcomb-Full-FT     ] AllDice=88.25±0.27% | NE-Dice=88.25±0.27% | NE-HD95=3.210 | NE-NSD@2=90.55% | EmpFPR=0.00% | 3D=88.35% | ROI-ECE=0.0717 | Adapt=101.2ms
+    [B0_Global2        ] AllDice=88.38±0.28% | NE-Dice=88.38±0.28% | NE-HD95=3.178 | NE-NSD@2=90.73% | EmpFPR=0.00% | 3D=88.48% | ROI-ECE=0.0408 | Adapt=1.5ms
+    [Physics5          ] AllDice=88.42±0.26% | NE-Dice=88.42±0.26% | NE-HD95=3.160 | NE-NSD@2=90.78% | EmpFPR=0.00% | 3D=88.51% | ROI-ECE=0.0410 | Adapt=0.6ms
+    >> NE-Dice Physics5 vs B0_Global2 : Δ=+0.04% 95%CI=[+0.03%, +0.05%] | r=+0.269 | p=7.93e-40
+    >> NE-Dice Physics5 vs Fcomb-FT   : Δ=+0.18% 95%CI=[+0.16%, +0.20%] | r=+0.392 | p=1.29e-82
+  --- K = 3-shot (mean empty support slices=0.0%) ---
+    [Fcomb-LastLayer-FT] AllDice=87.41±0.07% | NE-Dice=87.41±0.07% | NE-HD95=3.315 | NE-NSD@2=89.14% | EmpFPR=0.00% | 3D=87.51% | ROI-ECE=0.0874 | Adapt=44.9ms
+    [Fcomb-Full-FT     ] AllDice=88.39±0.17% | NE-Dice=88.39±0.17% | NE-HD95=3.178 | NE-NSD@2=90.70% | EmpFPR=0.00% | 3D=88.49% | ROI-ECE=0.0713 | Adapt=96.5ms
+    [B0_Global2        ] AllDice=88.52±0.19% | NE-Dice=88.52±0.19% | NE-HD95=3.175 | NE-NSD@2=90.95% | EmpFPR=0.00% | 3D=88.60% | ROI-ECE=0.0391 | Adapt=0.7ms
+    [Physics5          ] AllDice=88.54±0.18% | NE-Dice=88.54±0.18% | NE-HD95=3.148 | NE-NSD@2=90.98% | EmpFPR=0.00% | 3D=88.62% | ROI-ECE=0.0392 | Adapt=1.1ms
+    >> NE-Dice Physics5 vs B0_Global2 : Δ=+0.02% 95%CI=[+0.02%, +0.03%] | r=+0.178 | p=2.27e-18
+    >> NE-Dice Physics5 vs Fcomb-FT   : Δ=+0.15% 95%CI=[+0.11%, +0.19%] | r=+0.183 | p=2.11e-19
+  --- K = 5-shot (mean empty support slices=0.0%) ---
+    [Fcomb-LastLayer-FT] AllDice=87.44±0.04% | NE-Dice=87.44±0.04% | NE-HD95=3.311 | NE-NSD@2=89.18% | EmpFPR=0.00% | 3D=87.54% | ROI-ECE=0.0873 | Adapt=46.6ms
+    [Fcomb-Full-FT     ] AllDice=88.47±0.11% | NE-Dice=88.47±0.11% | NE-HD95=3.158 | NE-NSD@2=90.79% | EmpFPR=0.00% | 3D=88.58% | ROI-ECE=0.0706 | Adapt=101.0ms
+    [B0_Global2        ] AllDice=88.56±0.07% | NE-Dice=88.56±0.07% | NE-HD95=3.200 | NE-NSD@2=91.07% | EmpFPR=0.00% | 3D=88.65% | ROI-ECE=0.0375 | Adapt=1.6ms
+    [Physics5          ] AllDice=88.58±0.06% | NE-Dice=88.58±0.06% | NE-HD95=3.163 | NE-NSD@2=91.10% | EmpFPR=0.00% | 3D=88.66% | ROI-ECE=0.0379 | Adapt=2.6ms
+    >> NE-Dice Physics5 vs B0_Global2 : Δ=+0.02% 95%CI=[+0.01%, +0.02%] | r=+0.125 | p=9.26e-10
+    >> NE-Dice Physics5 vs Fcomb-FT   : Δ=+0.12% 95%CI=[+0.05%, +0.18%] | r=+0.123 | p=1.47e-09
+
+[Eval 2B-2: Few-Shot All Levels [A0, A1, A2, A3]]
+  [0-shot Consensus  ] AllDice=87.96% | NE-Dice=87.96% | NE-HD95=3.121 | NE-NSD@2=90.14% | EmpFPR=0.00% | ROI-ECE=0.0366
+  --- K = 1-shot (mean empty support slices=0.0%) ---
+    [Fcomb-LastLayer-FT] AllDice=88.38±0.07% | NE-Dice=88.38±0.07% | NE-HD95=3.060 | NE-NSD@2=90.79% | EmpFPR=0.00% | 3D=88.60% | ROI-ECE=0.0792 | Adapt=49.0ms
+    [Fcomb-Full-FT     ] AllDice=88.27±0.50% | NE-Dice=88.27±0.50% | NE-HD95=3.173 | NE-NSD@2=90.86% | EmpFPR=0.00% | 3D=88.47% | ROI-ECE=0.0674 | Adapt=100.4ms
+    [B0_Global2        ] AllDice=88.64±0.21% | NE-Dice=88.64±0.21% | NE-HD95=3.013 | NE-NSD@2=91.29% | EmpFPR=0.00% | 3D=88.86% | ROI-ECE=0.0355 | Adapt=0.6ms
+    [Physics5          ] AllDice=88.66±0.21% | NE-Dice=88.66±0.21% | NE-HD95=3.006 | NE-NSD@2=91.32% | EmpFPR=0.00% | 3D=88.86% | ROI-ECE=0.0357 | Adapt=0.7ms
+    >> NE-Dice Physics5 vs B0_Global2 : Δ=+0.01% 95%CI=[+0.01%, +0.02%] | r=+0.046 | p=1.49e-03
+    >> NE-Dice Physics5 vs Fcomb-FT   : Δ=+0.38% 95%CI=[+0.35%, +0.41%] | r=+0.352 | p=6.35e-132
+  --- K = 2-shot (mean empty support slices=0.0%) ---
+    [Fcomb-LastLayer-FT] AllDice=88.43±0.06% | NE-Dice=88.43±0.06% | NE-HD95=3.052 | NE-NSD@2=90.86% | EmpFPR=0.00% | 3D=88.64% | ROI-ECE=0.0787 | Adapt=45.2ms
+    [Fcomb-Full-FT     ] AllDice=88.79±0.15% | NE-Dice=88.79±0.15% | NE-HD95=3.010 | NE-NSD@2=91.55% | EmpFPR=0.00% | 3D=88.99% | ROI-ECE=0.0616 | Adapt=101.2ms
+    [B0_Global2        ] AllDice=88.81±0.18% | NE-Dice=88.81±0.18% | NE-HD95=3.003 | NE-NSD@2=91.56% | EmpFPR=0.00% | 3D=89.01% | ROI-ECE=0.0340 | Adapt=1.5ms
+    [Physics5          ] AllDice=88.81±0.17% | NE-Dice=88.81±0.17% | NE-HD95=2.997 | NE-NSD@2=91.58% | EmpFPR=0.00% | 3D=89.01% | ROI-ECE=0.0341 | Adapt=0.6ms
+    >> NE-Dice Physics5 vs B0_Global2 : Δ=+0.00% 95%CI=[-0.00%, +0.01%] | r=+0.002 | p=9.06e-01
+    >> NE-Dice Physics5 vs Fcomb-FT   : Δ=+0.02% 95%CI=[+0.01%, +0.03%] | r=+0.064 | p=7.82e-06
+  --- K = 3-shot (mean empty support slices=0.0%) ---
+    [Fcomb-LastLayer-FT] AllDice=88.45±0.05% | NE-Dice=88.45±0.05% | NE-HD95=3.049 | NE-NSD@2=90.89% | EmpFPR=0.00% | 3D=88.66% | ROI-ECE=0.0785 | Adapt=44.9ms
+    [Fcomb-Full-FT     ] AllDice=88.89±0.12% | NE-Dice=88.89±0.12% | NE-HD95=2.987 | NE-NSD@2=91.66% | EmpFPR=0.00% | 3D=89.10% | ROI-ECE=0.0602 | Adapt=96.5ms
+    [B0_Global2        ] AllDice=88.87±0.15% | NE-Dice=88.87±0.15% | NE-HD95=2.999 | NE-NSD@2=91.67% | EmpFPR=0.00% | 3D=89.08% | ROI-ECE=0.0333 | Adapt=0.7ms
+    [Physics5          ] AllDice=88.86±0.15% | NE-Dice=88.86±0.15% | NE-HD95=2.988 | NE-NSD@2=91.68% | EmpFPR=0.00% | 3D=89.07% | ROI-ECE=0.0335 | Adapt=1.1ms
+    >> NE-Dice Physics5 vs B0_Global2 : Δ=-0.00% 95%CI=[-0.01%, +0.00%] | r=-0.034 | p=1.81e-02
+    >> NE-Dice Physics5 vs Fcomb-FT   : Δ=-0.02% 95%CI=[-0.05%, +0.00%] | r=-0.037 | p=1.02e-02
+  --- K = 5-shot (mean empty support slices=0.0%) ---
+    [Fcomb-LastLayer-FT] AllDice=88.46±0.02% | NE-Dice=88.46±0.02% | NE-HD95=3.049 | NE-NSD@2=90.90% | EmpFPR=0.00% | 3D=88.67% | ROI-ECE=0.0784 | Adapt=46.6ms
+    [Fcomb-Full-FT     ] AllDice=88.94±0.07% | NE-Dice=88.94±0.07% | NE-HD95=2.977 | NE-NSD@2=91.70% | EmpFPR=0.00% | 3D=89.15% | ROI-ECE=0.0593 | Adapt=101.0ms
+    [B0_Global2        ] AllDice=88.86±0.10% | NE-Dice=88.86±0.10% | NE-HD95=3.021 | NE-NSD@2=91.70% | EmpFPR=0.00% | 3D=89.07% | ROI-ECE=0.0328 | Adapt=1.6ms
+    [Physics5          ] AllDice=88.86±0.10% | NE-Dice=88.86±0.10% | NE-HD95=3.004 | NE-NSD@2=91.71% | EmpFPR=0.00% | 3D=89.06% | ROI-ECE=0.0331 | Adapt=2.6ms
+    >> NE-Dice Physics5 vs B0_Global2 : Δ=-0.00% 95%CI=[-0.01%, +0.00%] | r=-0.065 | p=6.56e-06
+    >> NE-Dice Physics5 vs Fcomb-FT   : Δ=-0.07% 95%CI=[-0.11%, -0.04%] | r=-0.069 | p=1.76e-06
+
+Phase 2 elapsed: 3223.9s

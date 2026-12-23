@@ -1,0 +1,48 @@
+FORENSIC G_PERP AUDIT & ORACLE_R56 UPPER BOUND REPORT
+
+==============================================================================================
+PART A: g_perp FORENSIC AUDIT [RIGA+ Cup 4-Fold CV] (lv=1.5)
+==============================================================================================
+  ROI RMS per channel          : {'a(l)': 6.4813, 'b(1)': 1.0, 'c_u': 0.3982, 'c_fish': 0.4551, 'c_gperp': 0.1032}
+  Per-img E[sum w*phi^2]       : {'a(l)': 10.1201, 'b(1)': 0.9675, 'c_u': 0.4804, 'c_fish': 0.5626, 'c_gperp': 0.0295}
+  Per-img E[H_jj] at theta0    : {'a(l)': 0.1413, 'b(1)': 0.1601, 'c_u': 0.1094, 'c_fish': 0.1216, 'c_gperp': 0.0064}
+
+  K=1 | H_gg/lv=0.0039 | mean(|c|)=[0.8713 0.7131 0.0666 0.0537 0.0069] (max|c_gperp|=0.0218) | |p5-p4| mean=5.22e-06, max=6.93e-03 | Dice(Ph5-Ph4)=-0.000110%
+  K=2 | H_gg/lv=0.0074 | mean(|c|)=[0.8245 0.9183 0.0852 0.078  0.009 ] (max|c_gperp|=0.0263) | |p5-p4| mean=6.70e-06, max=1.08e-02 | Dice(Ph5-Ph4)=+0.000149%
+  K=3 | H_gg/lv=0.0109 | mean(|c|)=[0.8102 1.0369 0.0961 0.0927 0.0099] (max|c_gperp|=0.0360) | |p5-p4| mean=7.23e-06, max=1.10e-02 | Dice(Ph5-Ph4)=-0.000246%
+  K=5 | H_gg/lv=0.0174 | mean(|c|)=[0.7882 1.1673 0.1069 0.1097 0.0123] (max|c_gperp|=0.0419) | |p5-p4| mean=8.72e-06, max=1.41e-02 | Dice(Ph5-Ph4)=-0.000118%
+  Full| H_gg/lv=2.03 | mean(|c|)=[0.7023 1.4186 0.0861 0.391  0.3057] (max|c_gperp|=0.6296) | |p5-p4| mean=1.96e-04, max=1.69e-01 | Dice(Ph5-Ph4)=+0.006420%
+
+==============================================================================================
+PART A: g_perp FORENSIC AUDIT [RIGA+ Cup MESSIDOR 440 Blind] (lv=1.5)
+==============================================================================================
+  ROI RMS per channel          : {'a(l)': 4.9338, 'b(1)': 1.0, 'c_u': 0.3798, 'c_fish': 0.4414, 'c_gperp': 0.1052}
+  Per-img E[sum w*phi^2]       : {'a(l)': 8.2042, 'b(1)': 0.9686, 'c_u': 0.4174, 'c_fish': 0.4976, 'c_gperp': 0.0284}
+  Per-img E[H_jj] at theta0    : {'a(l)': 0.1725, 'b(1)': 0.1486, 'c_u': 0.094, 'c_fish': 0.105, 'c_gperp': 0.006}
+
+  K=1 | H_gg/lv=0.0037 | mean(|c|)=[0.9799 0.4208 0.0404 0.0447 0.0048] (max|c_gperp|=0.0173) | |p5-p4| mean=3.75e-06, max=5.52e-03 | Dice(Ph5-Ph4)=-0.000038%
+  K=2 | H_gg/lv=0.0077 | mean(|c|)=[0.8917 0.609  0.049  0.0759 0.0066] (max|c_gperp|=0.0176) | |p5-p4| mean=5.24e-06, max=6.61e-03 | Dice(Ph5-Ph4)=-0.000058%
+  K=3 | H_gg/lv=0.0112 | mean(|c|)=[0.9203 0.5511 0.0447 0.0942 0.0078] (max|c_gperp|=0.0237) | |p5-p4| mean=5.98e-06, max=9.19e-03 | Dice(Ph5-Ph4)=+0.000110%
+  K=5 | H_gg/lv=0.0180 | mean(|c|)=[0.88   0.6418 0.0463 0.1227 0.0071] (max|c_gperp|=0.0268) | |p5-p4| mean=5.68e-06, max=8.88e-03 | Dice(Ph5-Ph4)=+0.000147%
+  Full| H_gg/lv=0.08 | mean(|c|)=[0.8468 0.804  0.018  0.2958 0.0089] (max|c_gperp|=0.0159) | |p5-p4| mean=6.27e-06, max=4.92e-03 | Dice(Ph5-Ph4)=-0.001380%
+
+==============================================================================================
+PART B: ORACLE_R56 SUPERVISED UPPER BOUND & RECOVERY RATIO [RIGA+ Cup 4-Fold Unseen R5, R6]
+==============================================================================================
+  [0-shot Consensus       ] Dice=81.37% [82.01 80.74] | HD95=4.872 | NSD@1=35.84% | NSD@2=54.34% | ROI-ECE=0.1179 | U-ECE=0.2766 | Brier=0.1078
+  [Oracle_R56 (Neural S2) ] Dice=83.32% [83.93 82.7 ] | HD95=4.409 | NSD@1=43.01% | NSD@2=62.04% | ROI-ECE=0.1052 | U-ECE=0.2309 | Brier=0.1095
+  [B0_Oracle_N478         ] Dice=85.28% [85.94 84.62] | HD95=3.932 | NSD@1=51.78% | NSD@2=71.50% | ROI-ECE=0.0236 | U-ECE=0.0278 | Brier=0.0752
+  [Physics4_Oracle_N478   ] Dice=85.55% [86.07 85.03] | HD95=3.890 | NSD@1=52.29% | NSD@2=71.95% | ROI-ECE=0.0211 | U-ECE=0.0208 | Brier=0.0742
+  [Physics5_Oracle_N478   ] Dice=85.56% [86.06 85.05] | HD95=3.890 | NSD@1=52.37% | NSD@2=71.97% | ROI-ECE=0.0209 | U-ECE=0.0206 | Brier=0.0741
+
+[Few-Shot Gap Recovery vs 0-shot -> Supervised Oracles]
+  K=1 | Physics4 Dice=84.25% | Recovery_vs_OracleR56=147.5% | Recovery_vs_FullN478=68.7%
+  K=1 | Physics5 Dice=84.24% | Recovery_vs_OracleR56=147.5% | Recovery_vs_FullN478=68.7%
+  K=2 | Physics4 Dice=85.05% | Recovery_vs_OracleR56=188.8% | Recovery_vs_FullN478=87.9%
+  K=2 | Physics5 Dice=85.05% | Recovery_vs_OracleR56=188.8% | Recovery_vs_FullN478=87.9%
+  K=3 | Physics4 Dice=85.25% | Recovery_vs_OracleR56=199.0% | Recovery_vs_FullN478=92.6%
+  K=3 | Physics5 Dice=85.25% | Recovery_vs_OracleR56=198.9% | Recovery_vs_FullN478=92.6%
+  K=5 | Physics4 Dice=85.39% | Recovery_vs_OracleR56=206.2% | Recovery_vs_FullN478=96.0%
+  K=5 | Physics5 Dice=85.39% | Recovery_vs_OracleR56=206.2% | Recovery_vs_FullN478=96.0%
+
+Elapsed: 258.1s

@@ -1,0 +1,165 @@
+PATH A UNIFIED FIXED-SUPPORT EVALUATION REPORT
+Locked Hyperparameters (from Cup Fold-0 Seen Val, 0 test tuning): {'B0_Global2': (0.8, 0.2, 0.0), 'Physics5': (0.8, 0.2, 1.5), 'Tangent8': (0.8, 0.2, 3.0), 'TangentPhysics11': (0.8, 0.2, 3.0)}
+
+========================================================================================
+BENCHMARK: RIGA+ Optic Disc 4-Fold CV
+  target=disc | protocol=kfold | folds=[0, 1, 2, 3] | Seen=['R1', 'R2', 'R3', 'R4'] | Unseen=['R5', 'R6'] | 20 fixed episodes
+========================================================================================
+
+--- Diagnostic A: Prior & Stage-I Tangent Basis Audit [RIGA+ Optic Disc 4-Fold CV] ---
+  prior(x) mu  mean=[-11.552   2.087  -5.772   1.978   0.397  10.306] | cross-img std=[1.1694 0.1531 0.5444 0.15   0.0379 0.8983]
+  prior(x) sig mean=[2.983 1.26  2.05  2.002 2.493 3.151] | cross-img std=[0.3595 0.054  0.0883 0.0907 0.4469 0.2727]
+  J_1..J_6 ROI RMS per dim : [0.558 0.044 0.525 0.37  1.004 0.69 ]
+  R^2 explained by [l, 1]  : 0.8124 (residual J_perp RMS = 0.2633)
+  Normalized SV of J_perp  : [0.7079 0.1461 0.0682 0.0347 0.0267 0.0163] (effective rank = 2.69 / 6.0)
+
+[4-Fold Seen ['R1', 'R2', 'R3', 'R4'] (Cached Subtrain Source Fit)]
+  [0-shot Consensus  ] Dice=96.71% [96.8  96.18 96.53 97.33] | HD95=2.384 | ASSD=1.016 | ROI-ECE=0.0185 | Brier=0.0361 | p_vs_B0=1.27e-41, p_vs_DP=2.25e-57
+  [DPersonaFair      ] Dice=96.81% [96.83 96.23 96.84 97.34] | HD95=2.340 | ASSD=0.987 | ROI-ECE=0.0285 | Brier=0.0374 | p_vs_B0=3.23e-07, p_vs_DP=1.00e+00
+  [B0_Global2        ] Dice=96.83% [96.84 96.26 96.88 97.34] | HD95=2.335 | ASSD=0.981 | ROI-ECE=0.0118 | Brier=0.0337 | p_vs_B0=1.00e+00, p_vs_DP=3.23e-07
+  [Physics5          ] Dice=96.84% [96.86 96.28 96.88 97.35] | HD95=2.324 | ASSD=0.976 | ROI-ECE=0.0105 | Brier=0.0335 | p_vs_B0=4.95e-06, p_vs_DP=6.27e-12
+  [Tangent8          ] Dice=96.83% [96.84 96.26 96.88 97.34] | HD95=2.331 | ASSD=0.980 | ROI-ECE=0.0081 | Brier=0.0335 | p_vs_B0=3.06e-01, p_vs_DP=3.88e-07
+  [TangentPhysics11  ] Dice=96.84% [96.86 96.28 96.88 97.35] | HD95=2.324 | ASSD=0.976 | ROI-ECE=0.0076 | Brier=0.0334 | p_vs_B0=5.90e-06, p_vs_DP=1.45e-11
+
+[Unseen ['R5', 'R6'] Reference | 0-shot Consensus]: Dice=96.77% [96.53 97.01] | HD95=2.316 | ASSD=1.001 | ROI-ECE=0.0209 | Brier=0.0358
+
+--- Fixed-Support Head-to-Head on Unseen ['R5', 'R6'] (20 Episodes, Case-Level Avg Wilcoxon) ---
+
+=== K = 1-shot (fixed support set across all test eyes) ===
+  [Few-Shot Fcomb-FT ] Dice=96.55±0.22% | HD95=2.407±0.086 | ROI-ECE=0.0304 | Brier=0.0402 | Adapt=474.1ms | p(vs B0=1.44e-85, FT=1.00e+00)
+  [B0_Global2        ] Dice=96.75±0.09% [96.52 96.97] | HD95=2.327±0.039 | ROI-ECE=0.0197 | Brier=0.0356 | Adapt=18.5ms | p(vs B0=1.00e+00, FT=1.44e-85)
+  [Physics5          ] Dice=96.74±0.09% [96.52 96.96] | HD95=2.330±0.040 | ROI-ECE=0.0200 | Brier=0.0357 | Adapt=5.1ms | p(vs B0=2.51e-31, FT=3.31e-88)
+  [Tangent8          ] Dice=96.72±0.11% | HD95=2.336±0.046 | ROI-ECE=0.0203 | Brier=0.0358 | Adapt=4.5ms | p(vs B0=1.39e-39, FT=1.69e-90)
+  [TangentPhysics11  ] Dice=96.72±0.11% [96.5  96.94] | HD95=2.337±0.046 | ROI-ECE=0.0204 | Brier=0.0358 | Adapt=4.5ms | p(vs B0=2.87e-41, FT=2.96e-91)
+
+=== K = 2-shot (fixed support set across all test eyes) ===
+  [Few-Shot Fcomb-FT ] Dice=96.73±0.10% | HD95=2.338±0.043 | ROI-ECE=0.0251 | Brier=0.0373 | Adapt=148.3ms | p(vs B0=1.41e-31, FT=1.00e+00)
+  [B0_Global2        ] Dice=96.77±0.07% [96.58 96.96] | HD95=2.318±0.034 | ROI-ECE=0.0185 | Brier=0.0352 | Adapt=36.2ms | p(vs B0=1.00e+00, FT=1.41e-31)
+  [Physics5          ] Dice=96.76±0.08% [96.57 96.95] | HD95=2.320±0.035 | ROI-ECE=0.0187 | Brier=0.0352 | Adapt=10.1ms | p(vs B0=8.90e-32, FT=7.41e-29)
+  [Tangent8          ] Dice=96.76±0.08% | HD95=2.323±0.038 | ROI-ECE=0.0188 | Brier=0.0353 | Adapt=6.1ms | p(vs B0=3.54e-46, FT=9.38e-23)
+  [TangentPhysics11  ] Dice=96.75±0.08% [96.56 96.94] | HD95=2.324±0.038 | ROI-ECE=0.0189 | Brier=0.0353 | Adapt=8.5ms | p(vs B0=5.32e-47, FT=1.79e-21)
+
+=== K = 3-shot (fixed support set across all test eyes) ===
+  [Few-Shot Fcomb-FT ] Dice=96.78±0.07% | HD95=2.311±0.032 | ROI-ECE=0.0228 | Brier=0.0363 | Adapt=148.7ms | p(vs B0=1.76e-23, FT=1.00e+00)
+  [B0_Global2        ] Dice=96.81±0.06% [96.64 96.97] | HD95=2.301±0.025 | ROI-ECE=0.0166 | Brier=0.0347 | Adapt=7.8ms | p(vs B0=1.00e+00, FT=1.76e-23)
+  [Physics5          ] Dice=96.80±0.06% [96.64 96.97] | HD95=2.302±0.026 | ROI-ECE=0.0168 | Brier=0.0348 | Adapt=6.7ms | p(vs B0=4.35e-20, FT=3.25e-19)
+  [Tangent8          ] Dice=96.80±0.06% | HD95=2.303±0.027 | ROI-ECE=0.0169 | Brier=0.0348 | Adapt=6.7ms | p(vs B0=1.57e-22, FT=5.81e-15)
+  [TangentPhysics11  ] Dice=96.80±0.06% [96.63 96.96] | HD95=2.304±0.028 | ROI-ECE=0.0170 | Brier=0.0348 | Adapt=7.4ms | p(vs B0=3.15e-23, FT=1.60e-13)
+
+=== K = 5-shot (fixed support set across all test eyes) ===
+  [Few-Shot Fcomb-FT ] Dice=96.83±0.05% | HD95=2.288±0.025 | ASSD=0.993 | ROI-ECE=0.0210 | Brier=0.0355 | Adapt=111.9ms | p(vs B0=1.64e-02, FT=1.00e+00)
+  [B0_Global2        ] Dice=96.83±0.04% [96.68 96.98] | HD95=2.288±0.022 | ASSD=0.988 | ROI-ECE=0.0152 | Brier=0.0343 | Adapt=26.9ms | p(vs B0=1.00e+00, FT=1.64e-02)
+  [Physics5          ] Dice=96.83±0.04% [96.69 96.98] | HD95=2.289±0.022 | ASSD=0.988 | ROI-ECE=0.0154 | Brier=0.0343 | Adapt=6.7ms | p(vs B0=1.47e-02, FT=7.08e-02)
+  [Tangent8          ] Dice=96.83±0.05% | HD95=2.291±0.023 | ASSD=0.989 | ROI-ECE=0.0154 | Brier=0.0344 | Adapt=8.0ms | p(vs B0=8.28e-12, FT=9.69e-01)
+  [TangentPhysics11  ] Dice=96.83±0.05% [96.68 96.98] | HD95=2.291±0.023 | ASSD=0.989 | ROI-ECE=0.0155 | Brier=0.0344 | Adapt=8.7ms | p(vs B0=1.75e-08, FT=9.94e-01)
+
+========================================================================================
+BENCHMARK: RIGA+ Optic Disc Cross-Domain (MESSIDOR 440 Blind)
+  target=disc | protocol=cross_domain | folds=[0] | Seen=['R1', 'R2', 'R3', 'R4'] | Unseen=['R5', 'R6'] | 20 fixed episodes
+========================================================================================
+
+--- Diagnostic A: Prior & Stage-I Tangent Basis Audit [RIGA+ Optic Disc Cross-Domain (MESSIDOR 440 Blind)] ---
+  prior(x) mu  mean=[-13.226   2.579  -6.741   2.316   0.295  11.501] | cross-img std=[1.5693 0.2339 0.746  0.218  0.0314 1.1961]
+  prior(x) sig mean=[2.883 1.044 1.368 1.146 1.299 2.609] | cross-img std=[0.3814 0.0282 0.1313 0.1332 0.1834 0.206 ]
+  J_1..J_6 ROI RMS per dim : [0.353 0.06  0.429 0.21  0.545 0.192]
+  R^2 explained by [l, 1]  : 0.9423 (residual J_perp RMS = 0.0707)
+  Normalized SV of J_perp  : [0.5002 0.2292 0.1201 0.0737 0.05   0.0267] (effective rank = 3.96 / 6.0)
+
+[Cross-Domain Seen ['R1', 'R2', 'R3', 'R4']: Source-Support vs Target-Support (K=5 MESSIDOR, 20 eps)]
+  Source-Sup | 0-shot Consensus   | Dice=96.52% [96.7  95.81 96.46 97.1 ] | HD95=2.497 | ASSD=1.073 | ROI-ECE=0.0240 | Brier=0.0400
+  Source-Sup | DPersonaFair       | Dice=96.57% [96.73 95.88 96.56 97.11] | HD95=2.474 | ASSD=1.057 | ROI-ECE=0.0269 | Brier=0.0399
+  Source-Sup | B0_Global2         | Dice=96.59% [96.77 95.9  96.6  97.1 ] | HD95=2.467 | ASSD=1.050 | ROI-ECE=0.0253 | Brier=0.0375
+  Source-Sup | Physics5           | Dice=96.60% [96.79 95.9  96.59 97.11] | HD95=2.465 | ASSD=1.049 | ROI-ECE=0.0225 | Brier=0.0375
+  Source-Sup | Tangent8           | Dice=96.59% [96.78 95.9  96.6  97.1 ] | HD95=2.466 | ASSD=1.050 | ROI-ECE=0.0242 | Brier=0.0374
+  Source-Sup | TangentPhysics11   | Dice=96.60% [96.79 95.9  96.59 97.11] | HD95=2.465 | ASSD=1.049 | ROI-ECE=0.0222 | Brier=0.0374
+  Target-K5  | Few-Shot Fcomb-FT  | Dice=96.57±0.03% | HD95=2.472 | ROI-ECE=0.0220
+  Target-K5  | B0_Global2         | Dice=96.55±0.02% | HD95=2.480 | ROI-ECE=0.0253
+  Target-K5  | Physics5           | Dice=96.55±0.02% | HD95=2.480 | ROI-ECE=0.0252
+  Target-K5  | Tangent8           | Dice=96.55±0.02% | HD95=2.479 | ROI-ECE=0.0253
+  Target-K5  | TangentPhysics11   | Dice=96.55±0.02% | HD95=2.480 | ROI-ECE=0.0252
+
+[Unseen ['R5', 'R6'] Reference | 0-shot Consensus]: Dice=96.50% [96.19 96.8 ] | HD95=2.461 | ASSD=1.085 | ROI-ECE=0.0280 | Brier=0.0415
+
+--- Fixed-Support Head-to-Head on Unseen ['R5', 'R6'] (20 Episodes, Case-Level Avg Wilcoxon) ---
+
+=== K = 1-shot (fixed support set across all test eyes) ===
+  [Few-Shot Fcomb-FT ] Dice=96.57±0.15% | HD95=2.457±0.064 | ROI-ECE=0.0281 | Brier=0.0405 | Adapt=151.4ms | p(vs B0=3.64e-04, FT=1.00e+00)
+  [B0_Global2        ] Dice=96.54±0.06% [96.29 96.78] | HD95=2.454±0.028 | ROI-ECE=0.0283 | Brier=0.0403 | Adapt=13.6ms | p(vs B0=1.00e+00, FT=3.64e-04)
+  [Physics5          ] Dice=96.54±0.07% [96.3  96.78] | HD95=2.454±0.032 | ROI-ECE=0.0283 | Brier=0.0403 | Adapt=5.3ms | p(vs B0=1.23e-17, FT=1.03e-03)
+  [Tangent8          ] Dice=96.54±0.07% | HD95=2.454±0.031 | ROI-ECE=0.0282 | Brier=0.0403 | Adapt=2.0ms | p(vs B0=1.04e-11, FT=5.28e-04)
+  [TangentPhysics11  ] Dice=96.54±0.07% [96.3  96.78] | HD95=2.454±0.032 | ROI-ECE=0.0282 | Brier=0.0403 | Adapt=2.4ms | p(vs B0=1.74e-17, FT=9.45e-04)
+
+=== K = 2-shot (fixed support set across all test eyes) ===
+  [Few-Shot Fcomb-FT ] Dice=96.58±0.12% | HD95=2.447±0.056 | ROI-ECE=0.0271 | Brier=0.0400 | Adapt=120.3ms | p(vs B0=8.37e-06, FT=1.00e+00)
+  [B0_Global2        ] Dice=96.56±0.06% [96.35 96.76] | HD95=2.448±0.030 | ROI-ECE=0.0291 | Brier=0.0398 | Adapt=9.1ms | p(vs B0=1.00e+00, FT=8.37e-06)
+  [Physics5          ] Dice=96.56±0.07% [96.37 96.75] | HD95=2.447±0.032 | ROI-ECE=0.0292 | Brier=0.0398 | Adapt=4.4ms | p(vs B0=1.02e-08, FT=1.86e-05)
+  [Tangent8          ] Dice=96.56±0.07% | HD95=2.448±0.031 | ROI-ECE=0.0291 | Brier=0.0397 | Adapt=6.6ms | p(vs B0=2.33e-08, FT=1.37e-05)
+  [TangentPhysics11  ] Dice=96.56±0.07% [96.36 96.76] | HD95=2.447±0.032 | ROI-ECE=0.0291 | Brier=0.0397 | Adapt=20.7ms | p(vs B0=1.12e-09, FT=1.78e-05)
+
+=== K = 3-shot (fixed support set across all test eyes) ===
+  [Few-Shot Fcomb-FT ] Dice=96.59±0.10% | HD95=2.443±0.046 | ROI-ECE=0.0265 | Brier=0.0396 | Adapt=106.9ms | p(vs B0=4.79e-07, FT=1.00e+00)
+  [B0_Global2        ] Dice=96.57±0.05% [96.37 96.76] | HD95=2.444±0.024 | ROI-ECE=0.0299 | Brier=0.0394 | Adapt=6.8ms | p(vs B0=1.00e+00, FT=4.79e-07)
+  [Physics5          ] Dice=96.57±0.06% [96.39 96.75] | HD95=2.444±0.026 | ROI-ECE=0.0299 | Brier=0.0394 | Adapt=6.5ms | p(vs B0=1.33e-02, FT=1.76e-07)
+  [Tangent8          ] Dice=96.57±0.05% | HD95=2.445±0.025 | ROI-ECE=0.0298 | Brier=0.0394 | Adapt=7.1ms | p(vs B0=8.69e-04, FT=3.86e-07)
+  [TangentPhysics11  ] Dice=96.57±0.06% [96.38 96.75] | HD95=2.445±0.026 | ROI-ECE=0.0298 | Brier=0.0394 | Adapt=8.1ms | p(vs B0=2.31e-03, FT=2.94e-07)
+
+=== K = 5-shot (fixed support set across all test eyes) ===
+  [Few-Shot Fcomb-FT ] Dice=96.63±0.06% | HD95=2.423±0.024 | ASSD=1.092 | ROI-ECE=0.0239 | Brier=0.0390 | Adapt=112.6ms | p(vs B0=4.39e-19, FT=1.00e+00)
+  [B0_Global2        ] Dice=96.60±0.05% [96.42 96.78] | HD95=2.430±0.020 | ASSD=1.096 | ROI-ECE=0.0284 | Brier=0.0388 | Adapt=7.2ms | p(vs B0=1.00e+00, FT=4.39e-19)
+  [Physics5          ] Dice=96.60±0.05% [96.43 96.77] | HD95=2.431±0.022 | ASSD=1.097 | ROI-ECE=0.0285 | Brier=0.0388 | Adapt=2.4ms | p(vs B0=6.32e-01, FT=2.16e-21)
+  [Tangent8          ] Dice=96.60±0.05% | HD95=2.431±0.021 | ASSD=1.096 | ROI-ECE=0.0283 | Brier=0.0388 | Adapt=5.2ms | p(vs B0=3.74e-05, FT=1.14e-19)
+  [TangentPhysics11  ] Dice=96.60±0.05% [96.43 96.77] | HD95=2.431±0.021 | ASSD=1.097 | ROI-ECE=0.0284 | Brier=0.0388 | Adapt=8.9ms | p(vs B0=8.34e-02, FT=5.41e-21)
+
+========================================================================================
+BENCHMARK: RIGA+ Optic Cup Rotated Leave-2-Out (Hold Out Outlier R3 + R6)
+  target=cup | protocol=kfold | folds=[0, 1, 2, 3] | Seen=['R1', 'R2', 'R4', 'R5'] | Unseen=['R3', 'R6'] | 20 fixed episodes
+========================================================================================
+
+--- Diagnostic A: Prior & Stage-I Tangent Basis Audit [RIGA+ Optic Cup Rotated Leave-2-Out (Hold Out Outlier R3 + R6)] ---
+  prior(x) mu  mean=[-12.115   3.569  -5.461  -0.47    3.306  10.673] | cross-img std=[1.0273 0.2412 0.4344 0.0674 0.2498 0.7812]
+  prior(x) sig mean=[3.36  1.751 2.4   4.272 3.177 3.848] | cross-img std=[0.3613 0.1071 0.0683 0.0905 0.5729 0.3444]
+  J_1..J_6 ROI RMS per dim : [0.675 0.205 0.996 1.933 1.316 0.881]
+  R^2 explained by [l, 1]  : 0.8188 (residual J_perp RMS = 0.4800)
+  Normalized SV of J_perp  : [0.755  0.1097 0.0459 0.0403 0.0298 0.0193] (effective rank = 2.47 / 6.0)
+
+[4-Fold Seen ['R1', 'R2', 'R4', 'R5'] (Cached Subtrain Source Fit)]
+  [0-shot Consensus  ] Dice=85.90% [88.3  87.7  84.26 83.36] | HD95=4.183 | ASSD=2.049 | ROI-ECE=0.0461 | Brier=0.0945 | p_vs_B0=1.43e-69, p_vs_DP=1.23e-90
+  [DPersonaFair      ] Dice=87.68% [88.3  87.81 89.75 84.86] | HD95=3.854 | ASSD=1.852 | ROI-ECE=0.0801 | Brier=0.0940 | p_vs_B0=1.09e-03, p_vs_DP=1.00e+00
+  [B0_Global2        ] Dice=87.91% [87.98 87.54 89.92 86.22] | HD95=3.785 | ASSD=1.804 | ROI-ECE=0.0261 | Brier=0.0794 | p_vs_B0=1.00e+00, p_vs_DP=1.09e-03
+  [Physics5          ] Dice=87.94% [87.93 87.59 89.92 86.31] | HD95=3.781 | ASSD=1.797 | ROI-ECE=0.0253 | Brier=0.0792 | p_vs_B0=3.13e-03, p_vs_DP=3.67e-04
+  [Tangent8          ] Dice=87.93% [88.01 87.53 89.92 86.27] | HD95=3.779 | ASSD=1.801 | ROI-ECE=0.0235 | Brier=0.0789 | p_vs_B0=1.18e-02, p_vs_DP=1.79e-04
+  [TangentPhysics11  ] Dice=87.96% [87.98 87.62 89.93 86.33] | HD95=3.770 | ASSD=1.794 | ROI-ECE=0.0231 | Brier=0.0787 | p_vs_B0=3.24e-06, p_vs_DP=2.84e-05
+
+[Unseen ['R3', 'R6'] Reference | 0-shot Consensus]: Dice=83.16% [84.29 82.03] | HD95=4.735 | ASSD=2.310 | ROI-ECE=0.0893 | Brier=0.1019
+
+--- Fixed-Support Head-to-Head on Unseen ['R3', 'R6'] (20 Episodes, Case-Level Avg Wilcoxon) ---
+
+=== K = 1-shot (fixed support set across all test eyes) ===
+  [Few-Shot Fcomb-FT ] Dice=83.26±1.37% | HD95=4.775±0.299 | ROI-ECE=0.0901 | Brier=0.1060 | Adapt=185.6ms | p(vs B0=2.29e-38, FT=1.00e+00)
+  [B0_Global2        ] Dice=83.99±0.53% [84.12 83.86] | HD95=4.614±0.134 | ROI-ECE=0.0593 | Brier=0.0925 | Adapt=10.3ms | p(vs B0=1.00e+00, FT=2.29e-38)
+  [Physics5          ] Dice=84.02±0.51% [84.08 83.96] | HD95=4.610±0.131 | ROI-ECE=0.0584 | Brier=0.0923 | Adapt=4.8ms | p(vs B0=1.43e-15, FT=2.74e-43)
+  [Tangent8          ] Dice=83.78±0.59% | HD95=4.656±0.167 | ROI-ECE=0.0570 | Brier=0.0931 | Adapt=2.5ms | p(vs B0=4.35e-09, FT=1.05e-33)
+  [TangentPhysics11  ] Dice=83.79±0.58% [83.72 83.86] | HD95=4.653±0.165 | ROI-ECE=0.0570 | Brier=0.0930 | Adapt=3.2ms | p(vs B0=5.10e-08, FT=4.50e-36)
+
+=== K = 2-shot (fixed support set across all test eyes) ===
+  [Few-Shot Fcomb-FT ] Dice=84.24±0.51% | HD95=4.568±0.125 | ROI-ECE=0.0774 | Brier=0.0973 | Adapt=124.4ms | p(vs B0=5.49e-04, FT=1.00e+00)
+  [B0_Global2        ] Dice=84.29±0.27% [84.22 84.37] | HD95=4.536±0.072 | ROI-ECE=0.0483 | Brier=0.0892 | Adapt=6.6ms | p(vs B0=1.00e+00, FT=5.49e-04)
+  [Physics5          ] Dice=84.34±0.25% [84.18 84.49] | HD95=4.523±0.068 | ROI-ECE=0.0479 | Brier=0.0890 | Adapt=4.1ms | p(vs B0=4.85e-11, FT=5.14e-08)
+  [Tangent8          ] Dice=84.14±0.31% | HD95=4.558±0.076 | ROI-ECE=0.0493 | Brier=0.0898 | Adapt=4.3ms | p(vs B0=2.41e-10, FT=3.52e-01)
+  [TangentPhysics11  ] Dice=84.17±0.30% [83.96 84.37] | HD95=4.551±0.075 | ROI-ECE=0.0493 | Brier=0.0897 | Adapt=7.6ms | p(vs B0=4.24e-07, FT=9.59e-01)
+
+=== K = 3-shot (fixed support set across all test eyes) ===
+  [Few-Shot Fcomb-FT ] Dice=84.47±0.31% | HD95=4.514±0.093 | ROI-ECE=0.0730 | Brier=0.0956 | Adapt=118.0ms | p(vs B0=5.01e-02, FT=1.00e+00)
+  [B0_Global2        ] Dice=84.36±0.31% [84.23 84.48] | HD95=4.512±0.088 | ROI-ECE=0.0434 | Brier=0.0880 | Adapt=4.6ms | p(vs B0=1.00e+00, FT=5.01e-02)
+  [Physics5          ] Dice=84.39±0.31% [84.2  84.59] | HD95=4.497±0.091 | ROI-ECE=0.0432 | Brier=0.0878 | Adapt=5.5ms | p(vs B0=6.11e-07, FT=7.49e-01)
+  [Tangent8          ] Dice=84.23±0.32% | HD95=4.530±0.089 | ROI-ECE=0.0451 | Brier=0.0886 | Adapt=5.6ms | p(vs B0=5.26e-11, FT=1.09e-04)
+  [TangentPhysics11  ] Dice=84.26±0.32% [84.04 84.48] | HD95=4.523±0.088 | ROI-ECE=0.0451 | Brier=0.0885 | Adapt=5.9ms | p(vs B0=7.76e-07, FT=1.48e-03)
+
+=== K = 5-shot (fixed support set across all test eyes) ===
+  [Few-Shot Fcomb-FT ] Dice=84.68±0.12% | HD95=4.472±0.059 | ASSD=2.249 | ROI-ECE=0.0706 | Brier=0.0940 | Adapt=126.0ms | p(vs B0=2.46e-12, FT=1.00e+00)
+  [B0_Global2        ] Dice=84.34±0.21% [84.18 84.5 ] | HD95=4.521±0.066 | ASSD=2.337 | ROI-ECE=0.0378 | Brier=0.0865 | Adapt=5.9ms | p(vs B0=1.00e+00, FT=2.46e-12)
+  [Physics5          ] Dice=84.39±0.21% [84.15 84.63] | HD95=4.498±0.074 | ASSD=2.329 | ROI-ECE=0.0375 | Brier=0.0863 | Adapt=6.6ms | p(vs B0=1.36e-08, FT=7.48e-09)
+  [Tangent8          ] Dice=84.25±0.21% | HD95=4.537±0.063 | ASSD=2.356 | ROI-ECE=0.0400 | Brier=0.0871 | Adapt=5.3ms | p(vs B0=1.79e-11, FT=1.05e-14)
+  [TangentPhysics11  ] Dice=84.27±0.22% [84.02 84.53] | HD95=4.530±0.063 | ASSD=2.353 | ROI-ECE=0.0400 | Brier=0.0870 | Adapt=7.7ms | p(vs B0=1.21e-05, FT=5.11e-13)
+
+Total eval elapsed: 2365.6s

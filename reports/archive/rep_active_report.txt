@@ -1,0 +1,67 @@
+
+========================================================================================
+ACTIVE CALIBRATION TEST: RIGA+ Optic Cup 4-Fold CV | Basis=Physics5 (la=0.8, lb=0.2, lv=1.5)
+Trimmed in-distribution pool sizes: f0:[15%,85%] (234/478), f1:[15%,85%] (239/478), f2:[15%,85%] (251/479), f3:[15%,85%] (238/479)
+========================================================================================
+
+--- K = 1-shot (Unseen [R5, R6], 0 Candidate Label Access Before Selection) ---
+  [Random            ] Dice=84.24±0.78% | HD95=4.209±0.179 | ROI-ECE=0.0718 (Baseline)
+  [Medoid            ] Dice=84.11% | HD95=4.238 | ROI-ECE=0.0817 | Delta_vs_Rand=-0.14% (p=4.39e-01)
+  [Trimmed-I-Optimal ] Dice=84.55% | HD95=4.152 | ROI-ECE=0.0605 | Delta_vs_Rand=+0.30% (p=3.09e-05)
+  [Trimmed-D-Optimal ] Dice=84.17% | HD95=4.228 | ROI-ECE=0.0662 | Delta_vs_Rand=-0.08% (p=6.07e-01)
+
+--- K = 2-shot (Unseen [R5, R6], 0 Candidate Label Access Before Selection) ---
+  [Random            ] Dice=85.05±0.35% | HD95=4.024±0.080 | ROI-ECE=0.0538 (Baseline)
+  [Medoid            ] Dice=85.32% | HD95=3.974 | ROI-ECE=0.0494 | Delta_vs_Rand=+0.27% (p=1.25e-05)
+  [Trimmed-I-Optimal ] Dice=84.38% | HD95=4.190 | ROI-ECE=0.0657 | Delta_vs_Rand=-0.67% (p=2.85e-08)
+  [Trimmed-D-Optimal ] Dice=83.82% | HD95=4.315 | ROI-ECE=0.0773 | Delta_vs_Rand=-1.23% (p=9.70e-16)
+
+--- K = 3-shot (Unseen [R5, R6], 0 Candidate Label Access Before Selection) ---
+  [Random            ] Dice=85.25±0.15% | HD95=3.975±0.038 | ROI-ECE=0.0461 (Baseline)
+  [Medoid            ] Dice=85.50% | HD95=3.919 | ROI-ECE=0.0350 | Delta_vs_Rand=+0.26% (p=3.90e-07)
+  [Trimmed-I-Optimal ] Dice=85.08% | HD95=4.027 | ROI-ECE=0.0606 | Delta_vs_Rand=-0.17% (p=4.24e-01)
+  [Trimmed-D-Optimal ] Dice=84.62% | HD95=4.109 | ROI-ECE=0.0664 | Delta_vs_Rand=-0.62% (p=2.61e-11)
+
+--- K = 5-shot (Unseen [R5, R6], 0 Candidate Label Access Before Selection) ---
+  [Random            ] Dice=85.39±0.13% | HD95=3.935±0.024 | ROI-ECE=0.0374 (Baseline)
+  [Medoid            ] Dice=85.55% | HD95=3.895 | ROI-ECE=0.0332 | Delta_vs_Rand=+0.16% (p=2.43e-05)
+  [Trimmed-I-Optimal ] Dice=85.43% | HD95=3.935 | ROI-ECE=0.0470 | Delta_vs_Rand=+0.04% (p=6.37e-01)
+  [Trimmed-D-Optimal ] Dice=85.24% | HD95=3.981 | ROI-ECE=0.0473 | Delta_vs_Rand=-0.15% (p=1.87e-03)
+
+Benchmark Gate (Beats Random across K=1,2,3): Medoid=False, Trimmed-I-Optimal=False
+
+========================================================================================
+ACTIVE CALIBRATION TEST: RIGA+ Optic Cup Cross-Domain (MESSIDOR 440 Blind) | Basis=Physics5 (la=0.8, lb=0.2, lv=1.5)
+Trimmed in-distribution pool sizes: f0:[15%,85%] (9/20)
+========================================================================================
+
+--- K = 1-shot (Unseen [R5, R6], 0 Candidate Label Access Before Selection) ---
+  [Random            ] Dice=85.04±0.89% | HD95=4.188±0.222 | ROI-ECE=0.0655 (Baseline)
+  [Medoid            ] Dice=85.04% | HD95=4.189 | ROI-ECE=0.0703 | Delta_vs_Rand=+0.01% (p=6.11e-01)
+  [Trimmed-I-Optimal ] Dice=85.73% | HD95=4.017 | ROI-ECE=0.0516 | Delta_vs_Rand=+0.69% (p=2.88e-32)
+  [Trimmed-D-Optimal ] Dice=83.98% | HD95=4.463 | ROI-ECE=0.0910 | Delta_vs_Rand=-1.06% (p=2.66e-32)
+
+--- K = 2-shot (Unseen [R5, R6], 0 Candidate Label Access Before Selection) ---
+  [Random            ] Dice=85.51±0.78% | HD95=4.066±0.196 | ROI-ECE=0.0490 (Baseline)
+  [Medoid            ] Dice=86.10% | HD95=3.906 | ROI-ECE=0.0154 | Delta_vs_Rand=+0.59% (p=4.44e-08)
+  [Trimmed-I-Optimal ] Dice=85.41% | HD95=4.095 | ROI-ECE=0.0663 | Delta_vs_Rand=-0.10% (p=1.39e-02)
+  [Trimmed-D-Optimal ] Dice=84.57% | HD95=4.315 | ROI-ECE=0.0794 | Delta_vs_Rand=-0.94% (p=2.18e-16)
+
+--- K = 3-shot (Unseen [R5, R6], 0 Candidate Label Access Before Selection) ---
+  [Random            ] Dice=85.33±0.65% | HD95=4.110±0.163 | ROI-ECE=0.0539 (Baseline)
+  [Medoid            ] Dice=86.26% | HD95=3.879 | ROI-ECE=0.0199 | Delta_vs_Rand=+0.93% (p=2.80e-13)
+  [Trimmed-I-Optimal ] Dice=85.51% | HD95=4.067 | ROI-ECE=0.0633 | Delta_vs_Rand=+0.18% (p=2.58e-01)
+  [Trimmed-D-Optimal ] Dice=85.39% | HD95=4.098 | ROI-ECE=0.0656 | Delta_vs_Rand=+0.06% (p=6.03e-01)
+
+--- K = 5-shot (Unseen [R5, R6], 0 Candidate Label Access Before Selection) ---
+  [Random            ] Dice=85.70±0.33% | HD95=4.018±0.082 | ROI-ECE=0.0430 (Baseline)
+  [Medoid            ] Dice=86.08% | HD95=3.915 | ROI-ECE=0.0251 | Delta_vs_Rand=+0.38% (p=6.80e-10)
+  [Trimmed-I-Optimal ] Dice=86.16% | HD95=3.915 | ROI-ECE=0.0430 | Delta_vs_Rand=+0.46% (p=7.36e-22)
+  [Trimmed-D-Optimal ] Dice=85.81% | HD95=4.001 | ROI-ECE=0.0552 | Delta_vs_Rand=+0.11% (p=8.48e-01)
+
+Benchmark Gate (Beats Random across K=1,2,3): Medoid=True, Trimmed-I-Optimal=False
+========================================================================================
+FINAL KILL-OR-KEEP VERDICT: DROP
+  Medoid beats Random on K=1,2,3 in BOTH suites        : False (4Fold=False, MESSIDOR=True)
+  Trimmed-I-Opt beats Random on K=1,2,3 in BOTH suites : False (4Fold=False, MESSIDOR=False)
+Elapsed: 261.8s

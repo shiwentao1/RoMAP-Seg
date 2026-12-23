@@ -1,0 +1,241 @@
+BASELINES CROSS-RATER PERSONALIZATION AUDIT [RIGA+ Cup 4-Fold CV]
+Protocol: 20 fixed-support episodes for K=1,5 + Full-Subtrain (N=478); rows=fitted rater a, cols=GT rater b (Dice %)
+Symmetric pairwise specificity: Δ_swap(i,j) = 0.5 * [(M[i,i]-M[j,i]) + (M[j,j]-M[i,j])]
+
+GT mean area (px): R1=785 R2=827 R3=731 R4=1038 R5=662 R6=656
+
+Inter-rater GT agreement Dice(GT_a, GT_b):
+             R1     R2     R3     R4     R5     R6
+  R1     100.00  85.29  82.70  81.30  82.52  80.22
+  R2      85.29 100.00  80.69  82.43  80.99  80.56
+  R3      82.70  80.69 100.00  77.85  83.00  79.29
+  R4      81.30  82.43  77.85 100.00  73.83  73.33
+  R5      82.52  80.99  83.00  73.83 100.00  82.08
+  R6      80.22  80.56  79.29  73.33  82.08 100.00
+
+========================================================================================================
+COMPACT SUMMARY: R5 vs R6 IDENTIFIABILITY & R3/R4 GAPS
+========================================================================================================
+Method         K     |   R5_m   6->5 p56->5 |   R6_m   5->6 p56->6 | Δsw(5,6)  gap_R3  gap_R4 diag-off
+Physics4       1     |  84.70  85.03  85.52 |  83.79  83.48  84.32 |   -0.011   -0.04   +4.43   +2.466
+Fcomb-Full-FT  1     |  83.35  84.02  85.03 |  82.90  82.24  83.82 |   +0.000   +0.12   +5.24   +3.400
+Pionono-MLE    1     |  83.80  84.38  84.59 |  83.14  82.54  83.31 |   +0.003   +0.22   +3.36   +2.232
+Ens-Head-FT    1     |  83.07  84.68  84.87 |  83.80  82.14  83.94 |   +0.023   +0.27   +3.53   +2.132
+Physics4       5     |  85.85  86.02  86.00 |  84.93  84.69  84.92 |   +0.035   +0.14   +5.55   +3.834
+Fcomb-Full-FT  5     |  85.67  85.92  85.91 |  84.75  84.45  84.70 |   +0.027   +0.36   +4.85   +3.356
+Pionono-MLE    5     |  84.73  84.93  84.90 |  83.64  83.44  83.61 |   +0.000   +0.04   +3.14   +2.263
+Ens-Head-FT    5     |  84.78  85.07  84.96 |  84.18  83.79  84.02 |   +0.049   +0.27   +3.10   +2.063
+Physics4       Full  |  86.07  86.06  86.07 |  85.03  85.01  85.04 |   +0.013   -0.23   +6.39   +4.556
+Fcomb-Full-FT  Full  |  86.18  85.97  86.11 |  84.89  84.89  84.92 |   +0.100   +0.72   +4.50   +3.931
+Pionono-MLE    Full  |  85.02  85.02  85.11 |  83.76  83.76  83.84 |   -0.001   +0.04   +3.31   +2.399
+Ens-Head-FT    Full  |  85.32  85.31  85.31 |  84.44  84.31  84.37 |   +0.070   +0.50   +3.21   +2.488
+
+========================================================================================================
+FULL 6x6 MATRICES
+========================================================================================================
+
+[Physics4 | K = 1]
+             R1     R2     R3     R4     R5     R6
+  th_R1    87.96  87.05  84.16  83.49  83.16  81.92
+  th_R2    87.80  87.11  83.76  84.55  82.34  81.15
+  th_R3    87.92  86.79  84.50  82.04  84.10  82.89
+  th_R4    85.39  85.84  80.41  88.98  76.91  75.89
+  th_R5    87.35  85.97  84.46  80.26  84.70  83.48
+  th_R6    87.21  85.73  84.54  79.61  85.03  83.79
+  pool56   86.50  84.83  84.38  77.74  85.52  84.32
+  [R1] matched=87.96 | best-other=87.92 (R3) | pool56=86.50 | gap(matched-bestother)=+0.05
+  [R2] matched=87.11 | best-other=87.05 (R1) | pool56=84.83 | gap(matched-bestother)=+0.07
+  [R3] matched=84.50 | best-other=84.54 (R6) | pool56=84.38 | gap(matched-bestother)=-0.04
+  [R4] matched=88.98 | best-other=84.55 (R2) | pool56=77.74 | gap(matched-bestother)=+4.43
+  [R5] matched=84.70 | best-other=85.03 (R6) | pool56=85.52 | gap(matched-bestother)=-0.33
+  [R6] matched=83.79 | best-other=83.48 (R5) | pool56=84.32 | gap(matched-bestother)=+0.31
+  >> Δ_swap(R5,R6)=-0.011% | Δ_swap(R3,R5)=+0.323% | Δ_swap(R3,R6)=+0.429% | Δ_swap(R4,R5)=+8.249% | mean_diag-offdiag_all6=+2.466%
+
+[Physics4 | K = 5]
+             R1     R2     R3     R4     R5     R6
+  th_R1    88.20  87.08  84.56  82.64  83.95  82.66
+  th_R2    87.98  87.17  84.01  84.12  82.79  81.56
+  th_R3    87.20  85.59  84.71  78.89  85.53  84.33
+  th_R4    83.85  84.67  78.86  89.66  74.85  73.93
+  th_R5    85.95  84.10  84.21  76.42  85.85  84.69
+  th_R6    85.13  83.20  83.90  74.89  86.02  84.93
+  pool56   84.92  82.95  83.78  74.56  86.00  84.92
+  [R1] matched=88.20 | best-other=87.98 (R2) | pool56=84.92 | gap(matched-bestother)=+0.22
+  [R2] matched=87.17 | best-other=87.08 (R1) | pool56=82.95 | gap(matched-bestother)=+0.09
+  [R3] matched=84.71 | best-other=84.56 (R1) | pool56=83.78 | gap(matched-bestother)=+0.14
+  [R4] matched=89.66 | best-other=84.12 (R2) | pool56=74.56 | gap(matched-bestother)=+5.55
+  [R5] matched=85.85 | best-other=86.02 (R6) | pool56=86.00 | gap(matched-bestother)=-0.17
+  [R6] matched=84.93 | best-other=84.69 (R5) | pool56=84.92 | gap(matched-bestother)=+0.24
+  >> Δ_swap(R5,R6)=+0.035% | Δ_swap(R3,R5)=+0.404% | Δ_swap(R3,R6)=+0.700% | Δ_swap(R4,R5)=+12.121% | mean_diag-offdiag_all6=+3.834%
+
+[Physics4 | K = Full]
+             R1     R2     R3     R4     R5     R6
+  th_R1    88.34  86.91  84.96  81.36  84.89  83.54
+  th_R2    88.63  87.64  84.79  83.50  83.89  82.63
+  th_R3    86.79  85.03  84.73  77.52  86.11  84.91
+  th_R4    82.54  83.59  77.62  89.89  73.33  72.49
+  th_R5    84.41  82.39  83.57  73.67  86.07  85.01
+  th_R6    83.81  81.77  83.27  72.84  86.06  85.03
+  pool56   84.08  82.04  83.41  73.20  86.07  85.04
+  [R1] matched=88.34 | best-other=88.63 (R2) | pool56=84.08 | gap(matched-bestother)=-0.29
+  [R2] matched=87.64 | best-other=86.91 (R1) | pool56=82.04 | gap(matched-bestother)=+0.73
+  [R3] matched=84.73 | best-other=84.96 (R1) | pool56=83.41 | gap(matched-bestother)=-0.23
+  [R4] matched=89.89 | best-other=83.50 (R2) | pool56=73.20 | gap(matched-bestother)=+6.39
+  [R5] matched=86.07 | best-other=86.11 (R3) | pool56=86.07 | gap(matched-bestother)=-0.04
+  [R6] matched=85.03 | best-other=85.01 (R5) | pool56=85.04 | gap(matched-bestother)=+0.02
+  >> Δ_swap(R5,R6)=+0.013% | Δ_swap(R3,R5)=+0.558% | Δ_swap(R3,R6)=+0.790% | Δ_swap(R4,R5)=+14.480% | mean_diag-offdiag_all6=+4.556%
+
+[Fcomb-Full-FT | K = 1]
+             R1     R2     R3     R4     R5     R6
+  th_R1    87.35  86.34  83.86  82.29  83.29  82.09
+  th_R2    87.22  86.54  83.27  83.79  82.16  81.05
+  th_R3    86.65  85.31  83.98  79.80  84.21  83.00
+  th_R4    83.56  84.30  78.70  89.03  74.88  73.96
+  th_R5    83.85  82.28  82.11  75.74  83.35  82.24
+  th_R6    83.97  82.28  82.43  75.16  84.02  82.90
+  pool56   85.54  83.81  83.66  76.61  85.03  83.82
+  [R1] matched=87.35 | best-other=87.22 (R2) | pool56=85.54 | gap(matched-bestother)=+0.14
+  [R2] matched=86.54 | best-other=86.34 (R1) | pool56=83.81 | gap(matched-bestother)=+0.20
+  [R3] matched=83.98 | best-other=83.86 (R1) | pool56=83.66 | gap(matched-bestother)=+0.12
+  [R4] matched=89.03 | best-other=83.79 (R2) | pool56=76.61 | gap(matched-bestother)=+5.24
+  [R5] matched=83.35 | best-other=84.21 (R3) | pool56=85.03 | gap(matched-bestother)=-0.86
+  [R6] matched=82.90 | best-other=83.00 (R3) | pool56=83.82 | gap(matched-bestother)=-0.10
+  >> Δ_swap(R5,R6)=+0.000% | Δ_swap(R3,R5)=+0.505% | Δ_swap(R3,R6)=+0.726% | Δ_swap(R4,R5)=+10.879% | mean_diag-offdiag_all6=+3.400%
+
+[Fcomb-Full-FT | K = 5]
+             R1     R2     R3     R4     R5     R6
+  th_R1    88.39  87.39  84.44  83.36  83.55  82.26
+  th_R2    88.18  87.46  83.86  84.57  82.53  81.33
+  th_R3    87.61  86.09  84.85  80.08  85.13  83.82
+  th_R4    84.94  85.57  79.89  89.42  76.14  75.17
+  th_R5    86.67  84.93  84.49  77.79  85.67  84.45
+  th_R6    86.28  84.45  84.36  76.80  85.92  84.75
+  pool56   86.49  84.66  84.46  77.17  85.91  84.70
+  [R1] matched=88.39 | best-other=88.18 (R2) | pool56=86.49 | gap(matched-bestother)=+0.21
+  [R2] matched=87.46 | best-other=87.39 (R1) | pool56=84.66 | gap(matched-bestother)=+0.07
+  [R3] matched=84.85 | best-other=84.49 (R5) | pool56=84.46 | gap(matched-bestother)=+0.36
+  [R4] matched=89.42 | best-other=84.57 (R2) | pool56=77.17 | gap(matched-bestother)=+4.85
+  [R5] matched=85.67 | best-other=85.92 (R6) | pool56=85.91 | gap(matched-bestother)=-0.25
+  [R6] matched=84.75 | best-other=84.45 (R5) | pool56=84.70 | gap(matched-bestother)=+0.30
+  >> Δ_swap(R5,R6)=+0.027% | Δ_swap(R3,R5)=+0.451% | Δ_swap(R3,R6)=+0.711% | Δ_swap(R4,R5)=+10.577% | mean_diag-offdiag_all6=+3.356%
+
+[Fcomb-Full-FT | K = Full]
+             R1     R2     R3     R4     R5     R6
+  th_R1    88.52  87.22  84.70  82.04  84.44  83.18
+  th_R2    88.46  87.90  83.76  85.23  82.23  81.10
+  th_R3    88.02  86.36  85.42  80.50  85.43  83.90
+  th_R4    84.41  85.17  79.40  89.73  75.47  74.52
+  th_R5    86.01  84.07  84.41  76.10  86.18  84.89
+  th_R6    85.44  83.58  83.97  75.26  85.97  84.89
+  pool56   85.81  83.90  84.23  75.77  86.11  84.92
+  [R1] matched=88.52 | best-other=88.46 (R2) | pool56=85.81 | gap(matched-bestother)=+0.06
+  [R2] matched=87.90 | best-other=87.22 (R1) | pool56=83.90 | gap(matched-bestother)=+0.67
+  [R3] matched=85.42 | best-other=84.70 (R1) | pool56=84.23 | gap(matched-bestother)=+0.72
+  [R4] matched=89.73 | best-other=85.23 (R2) | pool56=75.77 | gap(matched-bestother)=+4.50
+  [R5] matched=86.18 | best-other=85.97 (R6) | pool56=86.11 | gap(matched-bestother)=+0.21
+  [R6] matched=84.89 | best-other=84.89 (R5) | pool56=84.92 | gap(matched-bestother)=-0.01
+  >> Δ_swap(R5,R6)=+0.100% | Δ_swap(R3,R5)=+0.883% | Δ_swap(R3,R6)=+1.221% | Δ_swap(R4,R5)=+12.175% | mean_diag-offdiag_all6=+3.931%
+
+[Pionono-MLE | K = 1]
+             R1     R2     R3     R4     R5     R6
+  th_R1    88.33  87.13  83.74  83.56  82.90  81.59
+  th_R2    88.22  87.29  83.40  84.82  82.03  80.74
+  th_R3    88.21  86.80  83.96  82.17  83.66  82.35
+  th_R4    86.29  86.34  81.17  88.18  78.03  76.83
+  th_R5    86.79  85.11  83.23  79.29  83.80  82.54
+  th_R6    87.08  85.29  83.63  79.17  84.38  83.14
+  pool56   87.58  85.79  83.93  79.66  84.59  83.31
+  [R1] matched=88.33 | best-other=88.22 (R2) | pool56=87.58 | gap(matched-bestother)=+0.11
+  [R2] matched=87.29 | best-other=87.13 (R1) | pool56=85.79 | gap(matched-bestother)=+0.15
+  [R3] matched=83.96 | best-other=83.74 (R1) | pool56=83.93 | gap(matched-bestother)=+0.22
+  [R4] matched=88.18 | best-other=84.82 (R2) | pool56=79.66 | gap(matched-bestother)=+3.36
+  [R5] matched=83.80 | best-other=84.38 (R6) | pool56=84.59 | gap(matched-bestother)=-0.59
+  [R6] matched=83.14 | best-other=82.54 (R5) | pool56=83.31 | gap(matched-bestother)=+0.59
+  >> Δ_swap(R5,R6)=+0.003% | Δ_swap(R3,R5)=+0.432% | Δ_swap(R3,R6)=+0.562% | Δ_swap(R4,R5)=+7.326% | mean_diag-offdiag_all6=+2.232%
+
+[Pionono-MLE | K = 5]
+             R1     R2     R3     R4     R5     R6
+  th_R1    88.81  87.67  83.94  84.43  82.80  81.47
+  th_R2    88.57  87.65  83.57  85.24  82.09  80.78
+  th_R3    88.69  87.22  84.30  82.46  84.01  82.68
+  th_R4    86.23  86.34  81.10  88.39  77.85  76.66
+  th_R5    88.14  86.39  84.26  80.43  84.73  83.44
+  th_R6    88.01  86.20  84.25  79.85  84.93  83.64
+  pool56   88.14  86.35  84.30  80.14  84.90  83.61
+  [R1] matched=88.81 | best-other=88.69 (R3) | pool56=88.14 | gap(matched-bestother)=+0.12
+  [R2] matched=87.65 | best-other=87.67 (R1) | pool56=86.35 | gap(matched-bestother)=-0.02
+  [R3] matched=84.30 | best-other=84.26 (R5) | pool56=84.30 | gap(matched-bestother)=+0.04
+  [R4] matched=88.39 | best-other=85.24 (R2) | pool56=80.14 | gap(matched-bestother)=+3.14
+  [R5] matched=84.73 | best-other=84.93 (R6) | pool56=84.90 | gap(matched-bestother)=-0.20
+  [R6] matched=83.64 | best-other=83.44 (R5) | pool56=83.61 | gap(matched-bestother)=+0.20
+  >> Δ_swap(R5,R6)=+0.000% | Δ_swap(R3,R5)=+0.384% | Δ_swap(R3,R6)=+0.501% | Δ_swap(R4,R5)=+7.421% | mean_diag-offdiag_all6=+2.263%
+
+[Pionono-MLE | K = Full]
+             R1     R2     R3     R4     R5     R6
+  th_R1    88.96  87.70  84.16  83.98  83.26  81.92
+  th_R2    88.81  87.85  83.76  85.21  82.32  80.99
+  th_R3    88.83  87.39  84.37  82.75  83.98  82.65
+  th_R4    86.00  86.17  80.91  88.51  77.55  76.37
+  th_R5    88.02  86.18  84.29  79.78  85.02  83.76
+  th_R6    88.13  86.30  84.33  79.82  85.02  83.76
+  pool56   88.06  86.20  84.32  79.68  85.11  83.84
+  [R1] matched=88.96 | best-other=88.83 (R3) | pool56=88.06 | gap(matched-bestother)=+0.12
+  [R2] matched=87.85 | best-other=87.70 (R1) | pool56=86.20 | gap(matched-bestother)=+0.14
+  [R3] matched=84.37 | best-other=84.33 (R6) | pool56=84.32 | gap(matched-bestother)=+0.04
+  [R4] matched=88.51 | best-other=85.21 (R2) | pool56=79.68 | gap(matched-bestother)=+3.31
+  [R5] matched=85.02 | best-other=85.02 (R6) | pool56=85.11 | gap(matched-bestother)=-0.00
+  [R6] matched=83.76 | best-other=83.76 (R5) | pool56=83.84 | gap(matched-bestother)=-0.00
+  >> Δ_swap(R5,R6)=-0.001% | Δ_swap(R3,R5)=+0.559% | Δ_swap(R3,R6)=+0.571% | Δ_swap(R4,R5)=+8.109% | mean_diag-offdiag_all6=+2.399%
+
+[Ens-Head-FT | K = 1]
+             R1     R2     R3     R4     R5     R6
+  th_R1    88.38  87.35  83.81  83.58  82.96  81.85
+  th_R2    88.23  87.44  83.39  84.48  82.23  81.15
+  th_R3    87.95  86.70  84.17  82.02  83.75  82.66
+  th_R4    86.96  86.99  81.79  88.01  78.89  77.64
+  th_R5    86.18  84.68  82.71  78.99  83.07  82.14
+  th_R6    87.44  85.83  83.90  79.41  84.68  83.80
+  pool56   88.02  86.41  84.31  80.12  84.87  83.94
+  [R1] matched=88.38 | best-other=88.23 (R2) | pool56=88.02 | gap(matched-bestother)=+0.15
+  [R2] matched=87.44 | best-other=87.35 (R1) | pool56=86.41 | gap(matched-bestother)=+0.08
+  [R3] matched=84.17 | best-other=83.90 (R6) | pool56=84.31 | gap(matched-bestother)=+0.27
+  [R4] matched=88.01 | best-other=84.48 (R2) | pool56=80.12 | gap(matched-bestother)=+3.53
+  [R5] matched=83.07 | best-other=84.68 (R6) | pool56=84.87 | gap(matched-bestother)=-1.61
+  [R6] matched=83.80 | best-other=82.66 (R3) | pool56=83.94 | gap(matched-bestother)=+1.14
+  >> Δ_swap(R5,R6)=+0.023% | Δ_swap(R3,R5)=+0.391% | Δ_swap(R3,R6)=+0.701% | Δ_swap(R4,R5)=+6.604% | mean_diag-offdiag_all6=+2.132%
+
+[Ens-Head-FT | K = 5]
+             R1     R2     R3     R4     R5     R6
+  th_R1    88.93  87.82  84.14  84.06  83.15  81.96
+  th_R2    88.68  87.85  83.69  84.83  82.47  81.32
+  th_R3    88.70  87.33  84.77  82.43  84.29  83.12
+  th_R4    87.26  87.21  82.05  87.93  79.24  77.97
+  th_R5    88.38  86.82  84.49  80.91  84.78  83.79
+  th_R6    88.16  86.53  84.39  80.04  85.07  84.18
+  pool56   88.35  86.74  84.49  80.53  84.96  84.02
+  [R1] matched=88.93 | best-other=88.70 (R3) | pool56=88.35 | gap(matched-bestother)=+0.24
+  [R2] matched=87.85 | best-other=87.82 (R1) | pool56=86.74 | gap(matched-bestother)=+0.03
+  [R3] matched=84.77 | best-other=84.49 (R5) | pool56=84.49 | gap(matched-bestother)=+0.27
+  [R4] matched=87.93 | best-other=84.83 (R2) | pool56=80.53 | gap(matched-bestother)=+3.10
+  [R5] matched=84.78 | best-other=85.07 (R6) | pool56=84.96 | gap(matched-bestother)=-0.29
+  [R6] matched=84.18 | best-other=83.79 (R5) | pool56=84.02 | gap(matched-bestother)=+0.39
+  >> Δ_swap(R5,R6)=+0.049% | Δ_swap(R3,R5)=+0.379% | Δ_swap(R3,R6)=+0.717% | Δ_swap(R4,R5)=+6.281% | mean_diag-offdiag_all6=+2.063%
+
+[Ens-Head-FT | K = Full]
+             R1     R2     R3     R4     R5     R6
+  th_R1    89.15  87.93  84.18  83.99  83.28  82.06
+  th_R2    88.87  88.05  83.74  85.12  82.44  81.26
+  th_R3    88.74  87.29  85.26  82.55  84.48  83.14
+  th_R4    86.89  87.01  81.78  88.33  78.70  77.44
+  th_R5    88.23  86.50  84.77  79.98  85.32  84.31
+  th_R6    88.01  86.33  84.43  79.44  85.31  84.44
+  pool56   88.19  86.48  84.59  79.82  85.31  84.37
+  [R1] matched=89.15 | best-other=88.87 (R2) | pool56=88.19 | gap(matched-bestother)=+0.29
+  [R2] matched=88.05 | best-other=87.93 (R1) | pool56=86.48 | gap(matched-bestother)=+0.12
+  [R3] matched=85.26 | best-other=84.77 (R5) | pool56=84.59 | gap(matched-bestother)=+0.50
+  [R4] matched=88.33 | best-other=85.12 (R2) | pool56=79.82 | gap(matched-bestother)=+3.21
+  [R5] matched=85.32 | best-other=85.31 (R6) | pool56=85.31 | gap(matched-bestother)=+0.01
+  [R6] matched=84.44 | best-other=84.31 (R5) | pool56=84.37 | gap(matched-bestother)=+0.13
+  >> Δ_swap(R5,R6)=+0.070% | Δ_swap(R3,R5)=+0.669% | Δ_swap(R3,R6)=+1.071% | Δ_swap(R4,R5)=+7.486% | mean_diag-offdiag_all6=+2.488%
+
+Elapsed: 1020.7s

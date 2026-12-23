@@ -1,0 +1,9 @@
+checkpoints/
+dataset/
+__pycache__/
+*.pyc
+*.pth
+*.pt
+*.ckpt
+*.pkl
+*.log

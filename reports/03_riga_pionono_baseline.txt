@@ -1,0 +1,38 @@
+STAGE 1 PIONONO (MICCAI'23) BENCHMARK REPORT [RIGA+ Cup 4-Fold CV]
+Training: 80 epochs, lr=0.0001, FairStage2Loss(gdl_sdice), Seen [R1..R4]
+Unseen adaptation: Adam lr=0.2, 50 steps from z0=mean(posterior_mu_seen); Physics4 paired on identical episodes
+
+[Seen R1..R4]
+  [Pionono (MICCAI'23)] Dice=86.77% [88.75 87.8  83.72 86.81] | HD95=4.137 | NSD@2=68.04% | ROI-ECE=0.1034 | U-ECE=0.2485 | Brier=0.1110
+
+[Unseen R5, R6 (Fixed Support, 20 Episodes, Paired Comparison vs Physics4)]
+
+--- K = 1-shot ---
+  [Pionono-MAP  ] Dice=83.38±1.00% | HD95=4.440 | NSD@2=63.54% | ROI-ECE=0.0905 | U-ECE=0.2180 | Brier=0.1060 | Adapt=149.9ms
+  [Pionono-MLE  ] Dice=83.47±1.04% | HD95=4.419 | NSD@2=64.00% | ROI-ECE=0.0872 | U-ECE=0.2102 | Brier=0.1039 | Adapt=98.2ms
+  [Physics4     ] Dice=84.25±0.78% | HD95=4.209 | NSD@2=65.82% | ROI-ECE=0.0718 | U-ECE=0.1412 | Brier=0.0881 | Adapt=28.5ms
+  >> Physics4 vs Pionono-MAP: Δ=+0.86% 95%CI=[+0.68%, +1.04%] | r=+0.420 | p_holm=2.27e-23
+  >> Physics4 vs Pionono-MLE: Δ=+0.78% 95%CI=[+0.59%, +0.96%] | r=+0.377 | p_holm=3.45e-19
+
+--- K = 2-shot ---
+  [Pionono-MAP  ] Dice=83.82±0.47% | HD95=4.345 | NSD@2=64.54% | ROI-ECE=0.0905 | U-ECE=0.2100 | Brier=0.1027 | Adapt=119.7ms
+  [Pionono-MLE  ] Dice=83.96±0.50% | HD95=4.312 | NSD@2=65.19% | ROI-ECE=0.0858 | U-ECE=0.2003 | Brier=0.1001 | Adapt=97.9ms
+  [Physics4     ] Dice=85.05±0.35% | HD95=4.024 | NSD@2=69.16% | ROI-ECE=0.0538 | U-ECE=0.0925 | Brier=0.0821 | Adapt=1.4ms
+  >> Physics4 vs Pionono-MAP: Δ=+1.23% 95%CI=[+1.01%, +1.45%] | r=+0.527 | p_holm=3.32e-35
+  >> Physics4 vs Pionono-MLE: Δ=+1.09% 95%CI=[+0.88%, +1.30%] | r=+0.491 | p_holm=1.06e-30
+
+--- K = 3-shot ---
+  [Pionono-MAP  ] Dice=83.97±0.23% | HD95=4.307 | NSD@2=64.97% | ROI-ECE=0.0907 | U-ECE=0.2069 | Brier=0.1017 | Adapt=117.5ms
+  [Pionono-MLE  ] Dice=84.12±0.22% | HD95=4.274 | NSD@2=65.60% | ROI-ECE=0.0859 | U-ECE=0.1972 | Brier=0.0991 | Adapt=99.2ms
+  [Physics4     ] Dice=85.25±0.15% | HD95=3.975 | NSD@2=70.11% | ROI-ECE=0.0461 | U-ECE=0.0718 | Brier=0.0800 | Adapt=1.0ms
+  >> Physics4 vs Pionono-MAP: Δ=+1.27% 95%CI=[+1.02%, +1.52%] | r=+0.481 | p_holm=9.88e-30
+  >> Physics4 vs Pionono-MLE: Δ=+1.12% 95%CI=[+0.89%, +1.36%] | r=+0.454 | p_holm=1.50e-26
+
+--- K = 5-shot ---
+  [Pionono-MAP  ] Dice=84.04±0.23% | HD95=4.291 | NSD@2=65.16% | ROI-ECE=0.0913 | U-ECE=0.2054 | Brier=0.1011 | Adapt=105.5ms
+  [Pionono-MLE  ] Dice=84.19±0.22% | HD95=4.259 | NSD@2=65.78% | ROI-ECE=0.0864 | U-ECE=0.1956 | Brier=0.0984 | Adapt=97.6ms
+  [Physics4     ] Dice=85.39±0.13% | HD95=3.935 | NSD@2=70.91% | ROI-ECE=0.0374 | U-ECE=0.0513 | Brier=0.0781 | Adapt=2.8ms
+  >> Physics4 vs Pionono-MAP: Δ=+1.35% 95%CI=[+1.07%, +1.63%] | r=+0.448 | p_holm=4.73e-26
+  >> Physics4 vs Pionono-MLE: Δ=+1.20% 95%CI=[+0.93%, +1.47%] | r=+0.423 | p_holm=2.05e-23
+
+Elapsed: 641.7s
